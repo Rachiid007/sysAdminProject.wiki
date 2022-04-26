@@ -1,0 +1,64 @@
+En cours
+-----------------------
+# Besoins techniques :    
+Les services du réseau interne se composent d'un site web local, d'une base de données et d'un résolveur et SOA interne.     
+
+# Solutions possibles :    
+* DNS :   
+    Voir [Analyse DNS](https://github.com/Rachiid007/sysAdminProject/wiki/Analyse_DNS)
+* Web serveur :    
+    Voir [Analyse web](https://github.com/Rachiid007/sysAdminProject/wiki/Analyse_Web)
+* DB :   
+    Voir [Analyse web](https://github.com/Rachiid007/sysAdminProject/wiki/Analyse_Web)
+# Solution choisie :   
+* DNS :   
+    La solution choisie est, comme indiqué dans la partie [Analyse DNS](https://github.com/Rachiid007/sysAdminProject/wiki/Analyse_DNS), **Bind9**.   
+* Web serveur :    
+    Comme indiqué dans la partie [Analyse web](https://github.com/Rachiid007/sysAdminProject/wiki/Analyse_Web), on utilisera **Apache** comme serveur web.    
+* DB :  
+    Afin de rester cohérent avec le choix fait dans la partie [Analyse web](https://github.com/Rachiid007/sysAdminProject/wiki/Analyse_Web), on utilisera **MySQL** comme base de données.    
+
+# Eléments/étapes de configuration à implémenter :       
+
+### DNS Resolveur
+ (-Créer un dockerfile)     
+ -Configurer les fichiers pour le DNS Resolveur     
+ -Configurer le fichier named.conf pour le DNS Resolveur     
+ 
+### SOA Interne
+ (-Créer un dockerfile)     
+ -Configurer les fichiers pour le SOA interne    
+ -Créer les fichiers de configuration nécessaires     
+ -Créer un fichier "zoning" pour la zone SOA     
+ (-Créer un fichier " reverse zoning" pour la zone SOA)     
+
+### MySQL
+ -Installer MySQL     
+ -Configurer adéquatement     
+# Schéma du réseau de l'entreprise :
+![image](https://user-images.githubusercontent.com/56149268/163598753-e5bf2cb0-c0cf-48a9-89ac-a6d82104d835.png)
+
+## Résumé du plan d'adressage IP:   
+
+### Zone DMZ {172.16.1.0}
+| Zone                   | IP Address  |
+|------------------------|-------------|
+| Web                    | 172.16.1.3  |
+| SOA Externe            | 172.16.1.2  |
+| Mail                   | 172.16.1.6  |
+| VoIP                   | 172.16.1.5  |
+
+### Zone Interne {172.16.0.0}
+| Zone              | IP Address  |
+|-------------------|-------------|
+| Base de donnée    | 172.16.0.5  |
+| SOA Interne       | 172.16.0.3  |
+| Résolveur         | 172.16.0.2  |
+| WEB               | 172.16.0.4  |
+
+### Entreprise 
+| Zone          | IP Address  |
+|---------------|-------------|
+| Atelier       | 192.168.2.0 |
+| Direction     | 192.168.0.0 |
+| Administratif | 192.168.1.0 |
