@@ -1,3 +1,7 @@
+Responsable : Simon Kinet
+
+Statut de l'étape : Validé
+
 ## Répartitions en “Zones” :
 Afin de rendre le schéma plus logique et visible, nous avons décidé de répartir en “zone”.
 
