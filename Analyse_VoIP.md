@@ -1,0 +1,109 @@
+# Analyse du service VoIP
+
+Responsable : Rachid
+
+Statut de l'étape : en cours d'évaluation
+
+## Besoins:
+
+### Besoins fonctionnels
+
+Le client a une demande importante en ce qui concerne le service VoIP.
+
+En effet, depuis les spécifications, il est possible de mettre en évidence les besoins fonctionnels suivants:
+
+-   Tous les membres du personnel doivent avoir une boîte vocale.
+
+-   L'adresse de contact de l'entreprise est contact@m1-5.woodytoys.be.
+
+-   Tous les appels entrants doivent être dirigés vers le Secrétariat.
+
+### Besoins techniques
+
+-   Il faut que le service DNS soit fonctionnel.
+
+-   Un VPS doit être disponible pour y configurer le service VoIP.
+
+## Identification et comparaison des solutions possibles
+
+### Explication de la VoIP et avantages:
+
+C'est quoi VoIP ?
+
+VoIP, abréviation de Voice Over Internet Protocol, est un protocole de transmission vocale via des réseaux compatibles IP. Cette solution peut fonctionner tant sur Internet que sur le réseau intranet.
+
+## Descriptif des solutions possibles:
+
+Voici quelques-unes des technologies connues concernant le VoIP:
+
+### Asterisk:
+
+Asterisk est un logiciel PABX (Autocommutateur téléphonique privé) créé en 1999 par Mark Spencer.Ce logiciel est largement utilisé dans les sociétés où les centres d'appels et est la base de beaucoup d'autres logiciels de communication.Il offre une grande variété de possibilités avec des caractéristiques avantageuses pour notre client comme la possibilité de bloquer des appels et/ou de les forwarder (pour le secrétariat), mettre en place des musiques d'attente, etc. En bref une solution complète et intéressante pour notre client. Il est également bien documenté et possède une grande communauté.
+[Histoire d'Asterisk](<https://en.wikipedia.org/wiki/Asterisk_(PBX)>)
+
+### SIPfoundry:
+
+Créé en 2004, SIPfoundry est l'un des principaux concurrents d'Asterisk. Il est suffisamment personnalisable pour répondre aux besoins du client en offrant à peu près les mêmes fonctionnalités que Asterisk.Il est entièrement gratuit (pour la configuration et l'installation sur un serveur) mais offre des solutions payantes pré-configurées.
+[Histoire de SIPfoundry](https://en.wikipedia.org/wiki/SIPfoundry)
+
+### Elastix:
+
+Créé en mai 2006, il est basé sur Astérisque et est entièrement libre.Il offre d'excellentes caractéristiques dans une interface simple.
+[Histoire de Elastix](https://en.wikipedia.org/wiki/Elastix)
+
+## Sources:
+
+1. [5 Best Free and Open Source VoIP Software](https://www.itfirms.co/best-VoIP-software/)
+2. [The 10 Best Free and Open Source VoIP Software](https://www.goodfirms.co/blog/the-10-best-free-and-open-source-VoIP-software)
+3. [10 Best Free Open Source PBX Software Solutions](https://getVoIP.com/blog/2016/09/23/best-open-source-pbx-software/)
+4. [Compare the Top 10 Best Open Source PBX Software of 2022](https://www.VoIPreview.org/business-VoIP/best-open-source-pbx-software)
+
+## Comparatif
+
+Dans ce comparatif nous avons mis en avant les besoins du client.
+
+|  Solution  | Transmission d'appels (Call Forwarding) | Open-source |            Documentation            | Boite vocale | Call Parking (faire patienter) |
+| :--------: | :-------------------------------------: | :---------: | :---------------------------------: | :----------: | :----------------------------: |
+|  Asterisk  |                   Oui                   |     Oui     | Bien documenté et grande communauté |     Oui      |              Oui               |
+| SIPfoundry |                   Oui                   |     Oui     |                Moyen                |     Oui      |              Oui               |
+|  Elastix   |                   Oui                   |     Oui     |                Moyen                |     Oui      |              Non               |
+
+## Choix, descriptif précis et justification de la solution:
+
+Après notre analyse, nous choisissons Asterisk car cette solution correspond parfaitement aux besoins du client.En outre, il sera assez facile pour nous de le mettre en œuvre parce qu'il s'agit de la solution la plus complète et la mieux documentée.Sa communauté étant très grande, il ne sera pas très difficile de trouver une solution au moindre problème.
+
+## Schéma réseau:
+
+![shema reseaux](https://raw.githubusercontent.com/Rachiid007/sysAdminProject/main/images/logique.png)
+
+Le service VoIP se situe donc dans la zone DMZ, car c'est un service accessible depuis l'extérieur.
+
+Typiquement deux ports sont exposés:
+
+-   le port 5004 est exposé pour transmettre le flux de données media,
+-   le port 5060 est exposé pour transmettre les signaux de signalisation.
+
+[src](https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers)
+
+## Eléments de configuration
+
+-   [ ] Création du Dockerfile
+-   [ ] Configuration des fichiers (sip.conf, users.conf, extensions.conf, voicemail.conf et rtp.conf)
+-   [ ] Attributions d'un identifiant SIP à chaque poste
+-   [ ] Mise en liens de chaque département pour une communication interne
+-   [ ] Tester le fonctionnement
+
+## Plan d'adressage téléphonique:
+
+Chaque département est séparé en groupes différents (chaque groupe a un numéro différent), ce qui nous permettra de gérer les différentes communications plus facilement.
+
+|    SECTION    | NUMERO |
+| :-----------: | :----: |
+|    Hangar     |  100   |
+|    Atelier    |  101   |
+| Compta global |  200   |
+|   Compta 1    |  201   |
+|   Compta 2    |  202   |
+|  Commerciaux  |  300   |
+|  Secrétariat  |  400   |
+|   Direction   |  500   |
