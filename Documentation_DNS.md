@@ -81,7 +81,7 @@ On peut reconstruire l'image en utilisant la commande `docker build -t soa_ext .
 On peut relancer les services avec la commande `sudo docker run -d --name=SOA_extern --restart=always --publish 53:53/udp --publish 53:53/tcp soa_ext`.    
 
 On peut voir les logs avec la commande `docker logs soa_ext`.     
-Dans l'invite de commandes du vps, on peut faire des tests avec les commandes `named-checkconf` et `named-checkzone m1-5.ephec-ti.be m1-5.ephec-ti.be` en étant dans le répertoire '/etc/bind/zones'. Cela permet de savoir si le fichier de zone est bien écrit.     
+Dans l'invite de commandes du vps, on peut faire des tests avec les commandes `named-checkconf` et `named-checkzone m1-5.ephec-ti.be db.m1-5.ephec-ti.be` en étant dans le répertoire '/etc/bind/zones'. Cela permet de savoir si le fichier de zone est bien écrit.     
 Il y a également la commande `dig m1-5.ephec-ti.be` en étant dans le répertoire '/etc/bind'. Cela permet de faire une requête à un résolveur DNS afin de vérifier qu'on obtient bien une réponse.    
 
 On peut également utiliser la commande `dig m1-5.ephec-ti.be` sur un invite de commande distant afin de vérifier que l'accès distant est possible.     
