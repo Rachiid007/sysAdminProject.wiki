@@ -1,3 +1,7 @@
+Responsable : Simon Kinet
+
+Statut de l'étape : Validé
+
 # Apache
 
 Dans un premier on crée WEB puis ensuite Web-dmz et enfin Db
