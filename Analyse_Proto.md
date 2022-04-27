@@ -1,7 +1,7 @@
 ## Répartitions en “Zones” :
 Afin de rendre le schéma plus logique et visible, nous avons décidé de répartir en “zone”.
 
-![repartion en zone](https://raw.githubusercontent.com/Rachiid007/Projet_Admin_2/main/images/CdC_image-avec_Zones.png)
+![repartion en zone](https://github.com/Rachiid007/sysAdminProject/blob/main/images/CdC_image-avec_Zones.png)
 
 ### Plan d’adressage :
 
@@ -19,12 +19,12 @@ On peut voir ci qu'il y a 3 grandes zones, la zone DMZ qui est exposé à intern
 - Direction 
 
 
-![repartion en zone](https://raw.githubusercontent.com/Rachiid007/Projet_Admin_2/main/images/logique.png)
+![repartion en zone](https://github.com/Rachiid007/sysAdminProject/blob/main/images/logique.png)
 
 ## Schéma physique :
 Pour ce qu'il y est du schéma physique nous avons répartis les différents services sur 3 VPS, 2 sont exposés à internet et le dernier est réservé à la partie interne.
   
-![repartion en zone](https://raw.githubusercontent.com/Rachiid007/Projet_Admin_2/main/images/physique.png)
+![repartion en zone](https://github.com/Rachiid007/sysAdminProject/blob/main/images/physique.png)
 
 ## Transportable : 
 L'objectif à terme c'est que chaque service pourra être transportable via docker hub ainsi que le projet en général.
