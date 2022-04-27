@@ -1,6 +1,6 @@
 # Documentation Web Public
 
-Responsable : _Rachiid_
+Responsable : _Rachid_
 
 Statut de l'étape : en cours d'évaluation
 
@@ -72,7 +72,7 @@ Le Serveur Virtuel du site b2b :
 | DocumentRoot | La racine du site, c'est là où tous les fichier concernant le site pointe. |
 | Options FollowSymLinks<br>AllowOverride all | avoir un lien symbolique dans votre racine Web pointant vers un autre fichier/répertoire. |
 | AllowOverride all | L'administrateur de ce serveur |
-| ErrorLog & CustomLog | Autoriser .htaccessles fichiers à remplacer tous les paramètres de configuration définis dansapache2.conf |
+| ErrorLog & CustomLog | Autoriser .htaccessles fichiers à remplacer tous les paramètres de configuration définis dans apache2.conf |
 | Order allow,deny | Par défaut, l'accès à un répertoire est interdit. |
 | allow from all | Autoriser les connexions depuis n'importe quel réseau. |
 | ErrorLog &CustomLog | Affichage des Logs |
@@ -105,46 +105,13 @@ C'est dans ce fichier que les configurations initiales du schéma de la base de 
 
 ## Maintenance
 
-Si vous devez manuellement créer des tables ou ajouter des données dans une table deux possibilités s'offrent a vous : 
-
-#### 1. Importer et exécuter un fichier SQL ( _méthode conseillée_ )
-
-Créer localement un fichier sql contenant toutes les commandes que vous voulez exécuter sur la base de données et placer le dans le dossier "sql" se trouvant de le dossier de configuration de la Db. 
-Example: mes_commandes.sql
-```sql
-use woodytoys_db;
-
-create table XXX (
-  id integer not null,
-  other char(10)
-);
-
-insert into toys (toyName,toyPrice) 
-values  ('Black Horse',124.00),
-        ('Flute',19.99),
-        'Train wagon',80.52);
-```
-
-Ensuite vous pouvez l'exécuter sur votre db :
-```bash
-# Ouvrir un terminal interactif (IT)dans le conteneur docker de la DB
-docker exec -it mysql-db bash
-
-# Se connecter a mysql
-root@xxx> mysql -u woody_admin -p
-root@xxx Enter password:> admin
-
-# Exécuter le script:
-mysql> source /data/mes_commandes.sql
-```
-
-> note: les fichiers que vous placér dans le dossier "sql" sont automatiquement copier dans le répertoire "/data" du conteneur docker de la db. (et inversément) 
+Pour la création manuelle de table ou l'ajout de données à un table :
 
 #### 2. Manuellement écrire les commandes SQL dans le CLI (Command Line interface) de la base de données 
 Voici un exemple sur base de nos configs actuels :
 
 ```bash
-# Ouvrir un terminal interactif (IT)dans le conteneur docker de la DB
+# Ouvrir un terminal interactif dans le conteneur docker de la BDD
 docker exec -it mysql-db bash
 
 # Se connecter a mysql
@@ -164,9 +131,10 @@ mysql> create table XXX (
 
 # ajout de données dans une table :
 mysql> insert into toys (toyName,toyPrice) values
-        -> ('Black Horse',124.00),
-        -> ('Flute',19.99),
-        -> ('Train wagon',80.52);
+        -> ('Chien',35.59),
+        -> ('Yemak',52.99),
+        -> ('Raca dbabak',80.52)
+        -> ('ganfood',80.52);
 
 ## Commandes utiles:
 mysql> show databases;
@@ -176,69 +144,30 @@ mysql> select * from mysql.user;
 
 ## Validation
 
-Il existe deux simple manières de vérifier le bon fonctionnement de la base de données :
+Il existe deux moyens faciles de vérifier que la base de données fonctionne correctement :
 
 __1. Depuis une machine faisant partie de l'intranet :__
 
-Connectez vous en ssh sur un des VPS (auth nécessaire!) et exécutez la commande suivante : 
+Connectez vous en ssh sur un des VPS et exécutez la commande suivante : 
 ```bash
 curl erp.intranet.m1-5.ephec-ti.be
 ```
-Si le code html ne comporte pas d'erreur, la liaison avec la base de données s'est bien passée. (celle-ci fonctionne donc bien) 
+En l'absence d'erreurs dans le code HTML, la connexion à la base de données est réussie.
    
 __2. Depuis l'extérieur en étant revendeurs b2b :__
 
 En tant que revendeur b2b, visitez b2b.m1-5.ephec-ti.be.
-Si aucune erreur ne s'affiche, la liaison avec la base de données s'est bien passée. (celle-ci fonctionne donc bien)
-
-
-:warning: En cas d'erreur référez-vous à la section "troubleshooting"
+En l'absence d'erreur, la connexion à la base de données s'est bien déroulée.
 
 ## Troubleshooting
 
-### A. Le conteneur n'a pas été créé. 
-Une erreur s'est probablement produite durant la création de l'image. Relancer l'installation à l'aide de la commande suivante :
+### 1. Le conteneur n'a pas été créé. 
+Une erreur est sans doute survenue au cours de la création de l'image. Relancer l'installation en exécutant la commande suivante :
 ```bash
-docker-compose up # notez l'absence du paramètre -d !
+docker-compose up # ⚠️ pas de -d !
 ```
-Ceci vous permettra d'obtenir les logs de création des images et du lancement des services.
-Il ne reste plus qu'à les analyser afin d'identifier le problème. 
+Cela vous permet d'obtenir les logs de création des images et du lancement des services.
+Il faut simplement les analyser pour cerner le problème.
 
-### B. Le conteneur à été créé mais celui-ci ne veut pas démarrer (exit instantanément).
-La cause de ce problème est généralement une erreur de configuration du service. Dans le cas présent, il ce peut qu'il y ai une erreur dans le fichier d'initialisation de la db. (Db/db.sql) Vous pouvez essayer d'isoler le problème en lançant la commande suivant qui démarrera le service en foreground. 
-```bash
-docker-compose up # notez l'absence du paramètre -d !
-```
-
-### C. Le site web n'affiche pas les éléments de la base de données. 
-Il existe 2 problèmes potentiel :
-
-__1. La base de donné ne fonctionne pas__
-```bash
-# Connectez-vous en ssh sur le VPS de Simon
-ssh vps-simon@176.96.231.207
-
-# Vérifiez que le conteneur mysql_db est up&running:
-docker ps -a
-
-# Si ce n'est pas le cas démarrez-le.
-docker start mysql_db
-
-# Si celui-ci ne veut pas démarrer, référez vous au point B de cet article. 
-```
-
-__2. Les données de connexions dans la page php du site ne sont pas bonne.__
-
-Ouvrez le fichier .php de la page en question et vérifiez que les données de connexion sont cohérentes avec celles utilisées lors de la création de la base de données. 
-Voici un exemple de données de connexion :
-```php
-$db = mysqli_connect('176.96.231.207:5000','woody_admin','admin','woodytoys_db')
-                  // ( 
-                  //  ip:port du serveur sur lequel tourne la Db,
-                  //  utilisateur avec min. droits de lecture,  
-                  //  mot de passe lié à l'utilisateur,
-                  //  nom du schéma utilisé (base de données)
-                  // )
-```
 ### Web externe (zone DMZ)
 Rien de plus simple, il suffit d'aller dans son navigateur préféré, et d'entrer les URL.
