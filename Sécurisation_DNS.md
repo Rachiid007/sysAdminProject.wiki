@@ -18,7 +18,10 @@ Les **attaques par réflexion** : l'attaquant, au lieu de frapper directement la
 
 ## Choix des contre-mesures et justification.
 ### DNSSEC
-Configuration maître DNSSEC
+Tout le monde sait  que le protocole DNS résout un nom de domaine en une adresse IP, mais comment connaître l'authenticité de l'adresse IP renvoyée ? Un attaquant pourrait usurper une réponse DNS ou empoisonner le cache DNS pour rediriger un utilisateur vers un site Web malveillant avec un nom de domaine légitime dans la barre d'adresse. Les extensions de sécurité DNS  (DNSSEC) sont des spécifications visant à maintenir l'intégrité des données des réponses DNS. DNSSEC utilise PKI (Public Key Infrastructure) pour signer tous les enregistrements de ressources DNS (A, MX, CNAME, etc.) dans la zone.
+
+**Configuration maître DNSSEC**
+
 Activez DNSSEC en ajoutant les directives de configuration suivantes à l'intérieur d'options{ }
 
 `nano /etc/bind/named.conf`
@@ -50,9 +53,9 @@ Le répertoire aura maintenant 4 clés - des paires privées/publiques de ZSK et
 La boucle `for` suivante le fera.
 
 ```
-for key in `ls Kexample.com*.key`
+for key in `ls Km1-5.ephec-ti.be*.key`
 do
-echo "\$INCLUDE $key">> example.com.zone
+echo "\$INCLUDE $key">> m1-5.ephec-ti.be
 done
 ```
 Signez la zone avec la dnssec-signzonecommande.
@@ -62,6 +65,41 @@ dnssec-signzone -3 blabla -A -N INCREMENT -o m1-5.ephec-ti.be -t db.m1-5.ephec-t
 ```
 
 
+Une chaîne de 16 caractères doit être entrée, ici "blabla".
+
+```
+head -c 1000 /dev/random | sha1sum | cut -b 1-16
+```
+
+sort une chaîne aléatoire de 16 caractères qui sera utilisée.
+
+Cela crée un nouveau fichier nommé m1-5.ephec-ti.be.zone.signed qui contient les enregistrements RRSIG pour chaque enregistrement DNS. Nous devons dire à BIND de charger cette zone "signée".
+
+`nano /etc/bind/named.conf`
+
+Modifiez l'option à l'intérieur de la section zone.
+
+```
+zone "m1-5.ephec-ti.be" IN {
+    type master;
+    file "/etc/bind/zones/m1-5.ephec-ti.be.zonz.signed";
+    allow-update { none; };
+};
+```
+
+Enregistrez ce fichier et rechargez la liaison
+
+```
+service bind9 reload
+```
+
+Vérifiez si l'enregistrement DNSKEY est utilisé digsur le même serveur.
+
+```
+dig DNSKEY example.com. @localhost +multiline
+```
+
+Vérifiez la présence d'enregistrements RRSIG, s'il sont présent BRAVO cela fonctionne.
 
 
 ## Identification des risques résiduels (non-couverts par des contre-mesures)
