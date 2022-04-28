@@ -1,44 +1,94 @@
 En cours    
 # Partie DNS
-* Création d'un Dockerfile
-     + Donner la version d'Ubuntu
-     + Installer bind9
-     + Copier les fichiers utilisés par bind9 dans le répertoire
-     + Lancer le service bind9
+### Création d'un Dockerfile
+Créer un fichier nommé "Dockerfile" et le compléter comme ceci :    
+```
+FROM ubuntu:latest
 
-* Installation de bind9
-     + `RUN apt-get update`
-     + `RUN apt-get install -y bind9`
-     + `RUN apt-get install -y bind9utils`
-* Modification du fichier named.conf
-     + `dnssec-validation auto;`
-     + `auth-nxdomain no;`
-     + `allow-query {any; };`
-     + `(allow-recursion {none; };)`
-     + `listen-on {any; };`
-     + `listen-on-v6 { any; };`
-     + `(recursion no;)`
-* Création du fichier db.m1-5.ephec-ti.be
-     + Ajout du NS `ns	IN	A	176.96.231.208`
-     + Ajout du serveur web `wwww	IN	A	176.96.231.208`
-* Modification du fichier named.conf
-     + Ajout de la zone `zone "m1-5.ephec-ti.be`
-* Implémentation sur le VPS
-     + Sur la machine locale
-          - `docker build -t file_name .`
-            (exp : docker build -t soa_ext . )
-          - `docker tag File_name directory`
-              (exp : docker tag soa_ext rachiid007/admin_project:soa_ext)
-          - Push l'image sur DockerHub
-          - `docker push directory`
-             (exp :docker push rachiid007/admin_project:soa_ext)
-     + Sur le VPS
-          - `docker pull directory`
-             (exp :docker pull rachiid007/admin_project:soa_ext)
-          - `sudo docker run -d --name=xxx --restart=always --publish 53:53/udp --publish 53:53/tcp file_name`
-          (exp: sudo docker run -d --name=SOA_extern --restart=always --publish 53:53/udp --publish 53:53/tcp soa_ext )
-* IPV6
-     + Ajout des ressources record AAAA dans le fichier db.m1-5.ephec-ti.be
+RUN apt update && apt full-upgrade -y && apt install bind9 bind9utils dnsutils net-tools nano -y
+
+COPY named.conf /etc/bind/
+
+COPY db.m1-5.ephec-ti.be /etc/bind/zones/db.m1-5.ephec-ti.be
+
+EXPOSE 53/udp
+EXPOSE 53/tcp
+EXPOSE 953/tcp
+
+CMD ["named", "-c", "/etc/bind/named.conf", "-g"]
+```
+Dans un invite de commande, au niveau du répertoire contenant le Dockerfile, exécuter ces commandes afin de construire l'image et de la mettre sur Docker Hub. (Il faut au préalable un invite de comande qui reconnait les commandes "docker" et un compte dockerhub) :            
+`docker login`         
+`docker build -t soa_int .`       
+`docker tag soa_int dockermaispaslouvrier/admin:soa_int`                
+`docker push dockermaispaslouvrier/admin:soa_int`       
+
+### Sur le VPS
+Installer bind9 :         
+`(apt-get update)`            
+`apt-get install bind9 `              
+`apt-get install  bind9utils`          
+    
+Modifier le fichier "named.conf" qui est dans "/etc/bind" afin qu'il ressemble à ceci :          
+```
+options {
+    directory "/etc/bind";
+
+    version "SECRET";
+
+    dnssec-enable yes;
+    dnssec-validation yes;
+
+    listen-on port 53 { any; };
+
+    listen-on-v6 { none; };
+
+    allow-query { any; };
+
+    allow-transfer { none; };
+
+  #  pid-file "/var/run/named/named.pid";
+
+    allow-recursion { none; };
+    recursion no;
+};
+
+zone "m1-5.ephec2-ti.be" {
+    type master;
+    file "/etc/bind/zones/db.m1-5.ephec-ti.be";
+};
+```
+Créer le dossier "zones" dans le répertoire "/etc/bind" et dedans, créer le fichier "db.m1-5.ephec-ti.be" et le compléter comme ceci :        
+```
+$ORIGIN m1-5.ephec-ti.be.
+$TTL 604800
+@       IN      SO     ns.m1-5.ephec-ti.be. root.m1-5.ephec-ti.be. (
+                        2           ; Serial
+                        604800      ; Refresh
+                        86400       ; Retry
+                        2419200     ; Expire
+                        604800 )    ; Negative Cache TTL
+
+; name server => RR de type NS
+@       IN      NS      ns.m1-5.ephec-ti.be.
+
+; name servers => RR de type A
+@       IN      A       176.96.231.208
+ns      IN      A       176.96.231.208
+
+; service WEB
+www     IN      A       176.96.231.209
+b2b     IN      A       176.96.231.209
+erp     IN      A       176.96.231.208
+
+; Mail
+mail    IN      A       176.96.231.209
+smtp    IN      CNAME   mail
+imap    IN      CNAME   mail
+```
+Installer docker avec la commande `apt install docker.io`.        
+Aller chercher l'image sur dockerhub avec la commande `docker pull dockermaispaslouvrier/admin:soa_int`.       
+Lancer le containeur avec la commande `docker run -d --name=SOA_intern --restart=always soa_int`. `docker stop/start SOA_intern` pour l'arrêter et le démarrer.         
 
 ## Organisation des fichiers
  Les fichiers de configurations se trouvent dans le répertoire `/etc/bind`.
