@@ -8,7 +8,7 @@ Le **DNS spoofing** (appelé aussi usurpation DNS) consiste à récupérer le nu
 
 Le **DNS cache poisonning** (ou empoisonnement du cache : consiste à faire croire à un serveur DNS qu'il reçoit une réponse valide à une requête quand elle est frauduleuse. Cette attaque va rediriger l'utilisateur vers un site frauduleux ou malveillant.
 
-Les **attaques par déni de service** (aussi appelé Denial of Service et abrégé en DoS) : 
+Les **attaques par déni de service** (aussi appelé Denial of Service et abrégé en DoS) : consiste à faire en sorte qu'une application informatique ne soit pas en mesure de répondre aux demandes de ses utilisateurs. Ce type d'attaque est extrêmement difficile à bloquer parce qu'il est souvent impossible de différencier une vraie requête d'une requête DDos.Cette attaque utilise très souvent une multitude de PC zombies contaminés par des portes dérobées exploitées à distance par un hacker et attaquant simultanément une seule cible.
 
 Les **attaques par réflexion** :
 
