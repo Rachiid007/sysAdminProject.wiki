@@ -1,8 +1,6 @@
 # Analyse du service Web Public
 
-Responsable : _Rachiid_
-
-Statut de l'étape : Validé
+Responsable : Rachid
 
 Un serveur HTTP permet à un site Web de communiquer avec un navigateur grâce au protocole HTTP(S) et à ses extensions...<br>Apache est probablement le serveur HTTP le plus populaire. C'est donc lui qui met à disposition la plupart des sites Web du WWW.
 
@@ -32,25 +30,21 @@ L'objectif de ce service est de fournir 3 sites web, chacun avec différents con
 ### Site vitrine
 * Statique (HTML/CSS)
 * Public
-* url : www.woodytoys.be
+* url : www.m1-5.ephec-ti.be
 
 ### Site vente (B2B)
 * PHP
 * MySQL
-* url : b2b.woodytoys.be
+* url : b2b.m1-5.ephec-ti.be
 
 ## Identification et comparaison des solutions possibles
 
 
-Au minimum 2 services devront être mis en place : un serveur web et une base de données.
-Pas de comparatif nécessaire car l’entreprise a déjà une base de données MySQL que nous nous contenterons de transférer sur les nouveaux serveurs.
+Nous avons besoin de mettre en place au moins deux services, un serveur Web et une base de données. La société dispose déjà d'une base de données MySQL et nous voulons juste la transférer vers nos nouveaux serveurs, donc aucun réglage n'est nécessaire.
 
 ### Serveur Web
 
-Il existe un grand nombre de serveur web sur le marché, nous en avons comparé 2 parmi les plus connus :
-
-
-
+Il existe plusieurs serveurs web sur le marché, nous avons comparé les deux plus connus :
 
 ||Points forts|Points faibles|
 |---|:-:|:-:|
@@ -58,14 +52,11 @@ Il existe un grand nombre de serveur web sur le marché, nous en avons comparé 
 |Apache|gratuit et open-source<br>très puissant<br>facilement configurable même pour des configuration complexe<br>très bonne documentation|gestion des requêtes sur base de processus : 1 thread par requête.<br>grosse utilisation des ressources système|
 
 ## Choix et justification d'une solution
+Nous avons opté pour le serveur web apache pour plusieurs raisons,
 
-**Serveur web => Apache**
+* Notamment le fait qu’il soit l'un des **plus utilisé dans le monde**. [source](https://w3techs.com/technologies/overview/web_server)
 
-* Nous avons opté pour le serveur web apache pour plusieurs raisons,
-
-* Notamment le fait qu’il soit l'un des plus utilisé dans le monde. [source](https://w3techs.com/technologies/overview/web_server)
-
-* Aussi le fait que nous sommes plus “à l’aise” avec celui-ci dû au cours de service réseau Q1, où on avait un labo de type GNS3 avec pour mission de configurer un serveur apache.
+* Aussi le fait que nous l'avons **déjà travaillé avec celui-ci** durant le cours d'Administration système et réseaux I du 1er quadrimestre, où on avait un labo de type GNS3 avec pour mission de configurer un serveur apache.
 
 
 ## Schéma du réseau WoodyToys
@@ -80,7 +71,6 @@ Présentation des tâches à effectuer pour configurer le service.  Le responsab
 Ex : 
 
 * Créer Dockerfile avec l'image de Php et Apache.
-* Configurer les fichiers de config.
-* Créer un Dockerfile pour la BDD MySQL.
+* Configurer les fichiers de config d'apache et de Php.
 * Configurer la BDD.
 * Créer un docker-compose pour orchester les conteneurs.
