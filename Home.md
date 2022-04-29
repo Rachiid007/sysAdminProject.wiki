@@ -26,10 +26,10 @@
 | 22/03 | Configuration DNS !!! |
 | 29/03 | Démonstration config DNS et Analyse web |
 | 19/04 | Config et Docu WEB + Sécu DNS |
-| 26/04 | Sécu WEB + Analyse VoIP + Analyse Proto |
-| 03/05 | Config VoIP + config et docs Proto |
-| 10/05 |   |
+| 26/04 | Analyse Proto |
+| 03/05 | Sécu WEB + Analyse VoIP + config |
+| 10/05 | docs Proto + Config VoIP |
 | 17/05 |   |
-| Examen |   |
+| Exam (13/06) |   |
 
 
