@@ -1,1 +1,169 @@
 En cours    
+
+Créer le dossier "interne" au même niveau que les dossiers "DNS","Mail", etc.              
+`mkdir interne`           
+Dans ce dossier nouvellement créé, il faut créer les autres dossiers nécessaires :               
+`mkdir DB`          
+`mkdir ERP`            
+`mkdir RESOLVER`          
+`mkdir SOA-in`                
+`nano docker-compose.yml`         
+## Partie SOA-in  
+Dans ce dossier, il faut créer les dossiers ci-dessous avec la commande `nano`.           
+**Dockerfile**       
+```
+FROM ubuntu:latest
+
+RUN apt update && apt full-upgrade -y && apt install bind9 bind9utils dnsutils net-tools nano -y
+
+COPY named.conf /etc/bind/named.conf
+COPY intranet.m1-5.ephec-ti.be /etc/bind/intranet.m1-5.ephec-ti.be
+COPY reverse /etc/bind/reverse
+
+CMD ["named", "-c", "/etc/bind/named.conf", "-g"]
+```
+
+**intranet.m1-5.ephec-ti.be**           
+```
+$ORIGIN intranet.m1-5.ephec-ti.be.
+$TTL 604800
+@       IN      SOA     ns.intranet.m1-5.ephec-ti.be. root.m1-5.ephec-ti.be. (
+                        1           ; Serial
+                        604800      ; Refresh
+                        86400       ; Retry
+                        2419200     ; Expire
+                        604800 )    ; Negative Cache TTL
+;
+; name servers => RR de type NS
+@           IN      NS      ns.intranet.m1-5.ephec-ti.be.
+
+; name servers => RR de type A
+ns          IN      A       172.16.0.3
+
+; services web
+erp         IN      A       172.16.0.4
+mysql       IN      A       172.16.0.5
+
+#resolv    IN      A       172.16.0.2
+```
+
+**named.conf**           
+```
+options {
+        directory "/var/bind";
+
+        listen-on { any; };
+        listen-on-v6 { none; };
+
+        allow-query {
+                172.16.0.0/24;
+                192.168.0.0/24;
+                192.168.1.0/24;
+                192.168.2.0/24;
+        };
+
+        allow-transfer {
+                none;
+        };
+
+        pid-file "/var/run/named/named.pid";
+
+
+        allow-recursion { none; };
+        recursion no;
+};
+
+zone "intranet.m1-5.ephec-ti.be" {
+    type master;
+    file "/etc/bind/intranet.m1-5.ephec-ti.be";
+};
+
+zone "0.16.172.in-addr.arpa" IN {
+    type master;
+    file "/etc/bind/reverse";
+};
+```
+
+**reverse**             
+```
+$ORIGIN 0.16.172.in-addr.arpa.
+$TTL 604800
+@       IN      SOA     ns.intranet.m1-5.ephec-ti.be. root.m1-5.ephec-ti.be. (
+                        1           ; Serial
+                        604800      ; Refresh
+                        86400       ; Retry
+                        2419200     ; Expire
+                        604800 )    ; Negative Cache TTL
+;
+; name servers => RR de type NS
+@               IN      NS      ns.intranet.m1-5.ephec-ti.be.
+
+#2              PTR             resolv.intranet.ephec-ti.be.
+
+; name servers => RR de type PTR
+3               IN      PTR     ns.intranet.m1-5.ephec-ti.be.
+
+; services web
+4               IN      PTR     erp.intranet.m1-5.ephec-ti.be.
+5               IN      PTR     mysql.intranet.m1-5.ephec-ti.be.
+```
+## Partie RESOLVER
+Dans ce dossier, il faut créer les dossiers ci-dessous avec la commande `nano`.         
+**Dockerfile**       
+```
+FROM ubuntu:latest
+
+RUN apt-get update && apt-get install -y bind9
+RUN apt-get install -y dnsutils net-tools iputils-ping
+
+COPY named.conf /etc/bind/named.conf
+
+CMD ["named", "-c", "/etc/bind/named.conf", "-g"]
+```      
+
+**named.conf**           
+```
+options {
+        directory "/var/bind";
+
+        allow-recursion {
+                172.16.0.0/24;
+                192.168.0.0/24;
+                192.168.1.0/24;
+                192.168.2.0/24;
+        };
+
+        listen-on port 53 { any; };
+        listen-on-v6 { none; };
+
+        pid-file "/var/run/named/named.pid";
+
+        allow-transfer { none; };
+};
+
+zone "localhost" IN {
+        type master;
+        file "pri/localhost.zone";
+        allow-update { none; };
+        notify no;
+};
+
+zone "127.in-addr.arpa" IN {
+        type master;
+        file "pri/127.zone";
+        allow-update { none; };
+        notify no;
+};
+
+zone "intranet.m1-5.ephec-ti.be" {
+    type forward;
+    forwarders { 172.16.0.3; };
+    forward only;
+};
+
+zone "0.16.172.in-addr.arpa" IN {
+    type forward;
+    forwarders { 172.16.0.3; };
+    forward only;
+};
+``` 
