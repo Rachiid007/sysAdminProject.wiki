@@ -8,15 +8,24 @@ Statut de l'étape : en cours d'évaluation
 
 ### Besoins fonctionnels
 
-Le client a une demande importante en ce qui concerne le service VoIP.
+La demande pour le service VoIP est considérable. Depuis les spécifications du cahier des charges, on peut identifier les exigences fonctionnelles suivantes :
 
-En effet, depuis les spécifications, il est possible de mettre en évidence les besoins fonctionnels suivants:
+Les clients doivent pouvoir contacter l’entreprise en VoIP depuis Internet. Ces appels entrants doivent aboutir sur le poste VoIP de la secrétaire.
+Les communications inter-employés sont identifiées de la façon suivante :
 
--   Tous les membres du personnel doivent avoir une boîte vocale.
+L'adresse de contact de l'entreprise est contact@woodytoys.be.
+* <b> Ouvriers </b> : disposent de 2 postes de téléphone IP (atelier et hangar) afin de joindre les autres départements interne.
+* <b> Secrétaire </b> : dispose d'un Softphone pour contacter quiconque (y compris à l'extérieur).
+* <b> Comptables </b> : disposent de : 
+  1. Un numéro unique joignable depuis l’extérieur et redirigé vers le premier comptable disponible.
+  2. Un numéro par bureau (2) pour rejoindre l'extérieur et tout le monde à l'intérieur à l'exception du directeur.
 
--   L'adresse de contact de l'entreprise est contact@m1-5.woodytoys.be.
+* <b> Commerciaux </b> : disposent de :
+  1. Un téléphone IP dans leur bureau pour tout atteindre à l'intérieur comme à l'extérieur.
+  2. Un smartphone par commercial pour téléphoner en déplacement.
+* La <b> direction </b> : dispose d’un téléphone IP afin de joindre tout l’extérieur et l’intérieur mais celle-ci ne peut être jointe que via la secrétaire.
+* <b> Tous les employés </b> ont une boîte vocale.
 
--   Tous les appels entrants doivent être dirigés vers le Secrétariat.
 
 ### Besoins techniques
 
@@ -76,7 +85,7 @@ Après notre analyse, nous choisissons Asterisk car cette solution correspond pa
 
 ![shema reseaux](https://raw.githubusercontent.com/Rachiid007/sysAdminProject/main/images/logique.png)
 
-Le service VoIP se situe donc dans la zone DMZ, car c'est un service accessible depuis l'extérieur.
+Par conséquent, le service VoIP est situé dans la zone DMZ, parce qu'il doit être accessible de l'extérieur.
 
 Typiquement deux ports sont exposés:
 
