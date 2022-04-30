@@ -1,11 +1,19 @@
 # Configuration DNS
 
 ## Organisation des fichiers
-Les fichiers de configurations se trouvent dans le répertoire `/etc/bind/`.
 
-- ficher `Dockerfile` : l'image Docker.
-- Fichier `named.conf` : la configuration générale du service bind9 et l'enregistrement de la zone m1-5.ephec-ti.be.
-- Fichier `db.m1-5.ephec-ti.be` : le fichier de zone _m1-5.ephec-ti.be_.
+- `Dockerfile` : l'image Docker.
+
+Les fichiers de configurations se trouvent dans le répertoire `/etc/bind/`.
+- `named.conf` : la configuration générale du service bind9 et l'enregistrement de la zone m1-5.ephec-ti.be.
+- `db.m1-5.ephec-ti.be` : le fichier de zone _m1-5.ephec-ti.be_.
+
+Tout d'abord, nous devons envoyer le Glue Record à l'un des enseignants responsables du domaine ephec-ti.be afin que nous puissions gérer le sous-domaine m1-5.
+
+```
+m1-5          IN       NS          ns.m1-5.ephec-ti.be
+ns.m1-5       IN       A           176.96.231.207
+```
 
 **Dockerfile**
 ```
