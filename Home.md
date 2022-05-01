@@ -33,3 +33,16 @@
 | Exam (13/06) |   |
 
 
+## Etat d'avancement
+| Semaine  |  Avancement |
+|:-:|:-:|
+| 08/03 | Réalisation des schémas de l'infrastructure et analyse des tâches à réaliser |
+| 15/03 | Réalisation analyse service DNS |
+| 22/03 | Configuration DNS réalisée |
+| 29/03 | config DNS approuvée et Analyse web |
+| 19/04 | Config et Docu WEB + Sécu DNS + analyse Mail |
+| 26/04 | Analyse Proto + WEB fonctionnel + analyse et doc services interne |
+| 03/05 |  |
+| 10/05 |  |
+| 17/05 |   |
+| Exam (13/06) |   |
