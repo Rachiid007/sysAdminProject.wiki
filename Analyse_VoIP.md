@@ -14,18 +14,19 @@ Les clients doivent pouvoir contacter l’entreprise en VoIP depuis Internet. Ce
 Les communications inter-employés sont identifiées de la façon suivante :
 
 L'adresse de contact de l'entreprise est contact@woodytoys.be.
-* <b> Ouvriers </b> : disposent de 2 postes de téléphone IP (atelier et hangar) afin de joindre les autres départements interne.
-* <b> Secrétaire </b> : dispose d'un Softphone pour contacter quiconque (y compris à l'extérieur).
-* <b> Comptables </b> : disposent de : 
-  1. Un numéro unique joignable depuis l’extérieur et redirigé vers le premier comptable disponible.
-  2. Un numéro par bureau (2) pour rejoindre l'extérieur et tout le monde à l'intérieur à l'exception du directeur.
 
-* <b> Commerciaux </b> : disposent de :
-  1. Un téléphone IP dans leur bureau pour tout atteindre à l'intérieur comme à l'extérieur.
-  2. Un smartphone par commercial pour téléphoner en déplacement.
-* La <b> direction </b> : dispose d’un téléphone IP afin de joindre tout l’extérieur et l’intérieur mais celle-ci ne peut être jointe que via la secrétaire.
-* <b> Tous les employés </b> ont une boîte vocale.
+-   <b> Ouvriers </b> : disposent de 2 postes de téléphone IP (atelier et hangar) afin de joindre les autres départements interne.
+-   <b> Secrétaire </b> : dispose d'un Softphone pour contacter quiconque (y compris à l'extérieur).
+-   <b> Comptables </b> : disposent de :
 
+    1. Un numéro unique joignable depuis l’extérieur et redirigé vers le premier comptable disponible.
+    2. Un numéro par bureau (2) pour rejoindre l'extérieur et tout le monde à l'intérieur à l'exception du directeur.
+
+-   <b> Commerciaux </b> : disposent de :
+    1. Un téléphone IP dans leur bureau pour tout atteindre à l'intérieur comme à l'extérieur.
+    2. Un smartphone par commercial pour téléphoner en déplacement.
+-   La <b> direction </b> : dispose d’un téléphone IP afin de joindre tout l’extérieur et l’intérieur mais celle-ci ne peut être jointe que via la secrétaire.
+-   <b> Tous les employés </b> ont une boîte vocale.
 
 ### Besoins techniques
 
@@ -100,19 +101,25 @@ Typiquement deux ports sont exposés:
 -   [ ] Configuration des fichiers (sip.conf, users.conf, extensions.conf, voicemail.conf et rtp.conf)
 -   [ ] Attributions d'un identifiant SIP à chaque poste
 -   [ ] Mise en liens de chaque département pour une communication interne
--   [ ] Tester le fonctionnement
+-   [ ] Tester le fonctionnement avec ZoiPer.
 
 ## Plan d'adressage téléphonique:
 
 Chaque département est séparé en groupes différents (chaque groupe a un numéro différent), ce qui nous permettra de gérer les différentes communications plus facilement.
 
-|    SECTION    | NUMERO |
-| :-----------: | :----: |
-|    Hangar     |  100   |
-|    Atelier    |  101   |
-| Compta global |  200   |
-|   Compta 1    |  201   |
-|   Compta 2    |  202   |
-|  Commerciaux  |  300   |
-|  Secrétariat  |  400   |
-|   Direction   |  500   |
+|        Poste         |   Type    | Numéro |
+| :------------------: | :-------: | :----: |
+|      Direction       |   Fixe    |  100   |
+|     Secrétariat      | SoftPhone |  200   |
+| Comptabilité Géneral |   Fixe    |  300   |
+|     Comptable 1      |   Fixe    |  301   |
+|     Comptable 2      |   Fixe    |  302   |
+|       Atelier        |   Fixe    |  401   |
+|        Hangar        |   Fixe    |  402   |
+|     Commerciaux      |   Fixe    |  500   |
+|     Commercial 1     |  Mobile   |  551   |
+|     Commercial 2     |  Mobile   |  552   |
+|     Commercial 3     |  Mobile   |  553   |
+|         ...          |           |
+|     Boite vocale     |     /     |  777   |
+|  Redirection appel   |     /     | #1 XXX |
