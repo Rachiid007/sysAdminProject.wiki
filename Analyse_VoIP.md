@@ -61,13 +61,6 @@ Créé en 2004, SIPfoundry est l'un des principaux concurrents d'Asterisk. Il es
 Créé en mai 2006, il est basé sur Astérisque et est entièrement libre.Il offre d'excellentes caractéristiques dans une interface simple.
 [Histoire de Elastix](https://en.wikipedia.org/wiki/Elastix)
 
-## Sources:
-
-1. [5 Best Free and Open Source VoIP Software](https://www.itfirms.co/best-VoIP-software/)
-2. [The 10 Best Free and Open Source VoIP Software](https://www.goodfirms.co/blog/the-10-best-free-and-open-source-VoIP-software)
-3. [10 Best Free Open Source PBX Software Solutions](https://getVoIP.com/blog/2016/09/23/best-open-source-pbx-software/)
-4. [Compare the Top 10 Best Open Source PBX Software of 2022](https://www.VoIPreview.org/business-VoIP/best-open-source-pbx-software)
-
 ## Comparatif
 
 Dans ce comparatif nous avons mis en avant les besoins du client.
@@ -80,7 +73,9 @@ Dans ce comparatif nous avons mis en avant les besoins du client.
 
 ## Choix, descriptif précis et justification de la solution:
 
-Après notre analyse, nous choisissons Asterisk car cette solution correspond parfaitement aux besoins du client.En outre, il sera assez facile pour nous de le mettre en œuvre parce qu'il s'agit de la solution la plus complète et la mieux documentée.Sa communauté étant très grande, il ne sera pas très difficile de trouver une solution au moindre problème.
+Après notre analyse, nous choisissons Asterisk car cette solution correspond parfaitement aux besoins du client.
+Ayant vu Asterisk au cours de nos cours théoriques, nous avions l'intention d'aller sur celui-ci pour l'implémentation de notre service VoIP. Néanmoins, par simple curiosité, nous avons fait des recherches pour comparer les solutions possibles.
+Celui-ci est régulièrement mis à jour et à une large communauté, notre choix a été fait pour ces raisons.
 
 ## Schéma réseau:
 
@@ -123,3 +118,10 @@ Chaque département est séparé en groupes différents (chaque groupe a un num�
 |         ...          |           |
 |     Boite vocale     |     /     |  777   |
 |  Redirection appel   |     /     | #1 XXX |
+
+## Sources:
+
+1. [5 Best Free and Open Source VoIP Software](https://www.itfirms.co/best-VoIP-software/)
+2. [The 10 Best Free and Open Source VoIP Software](https://www.goodfirms.co/blog/the-10-best-free-and-open-source-VoIP-software)
+3. [10 Best Free Open Source PBX Software Solutions](https://getVoIP.com/blog/2016/09/23/best-open-source-pbx-software/)
+4. [Compare the Top 10 Best Open Source PBX Software of 2022](https://www.VoIPreview.org/business-VoIP/best-open-source-pbx-software)
