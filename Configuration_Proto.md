@@ -7,7 +7,7 @@ Des [branches](https://github.com/Rachiid007/sysAdminProject/network) sont cré�
 La page d'accueil du [wiki](https://github.com/Rachiid007/sysAdminProject/wiki) contient des informations générales, ainsi qu'une table des matières sur la droite qui permet la navigation vers tous les services. Chaque service est bien divisé en quatre parties : "Analyse", "Configuration", "Documentation" et "Sécurisation".        
 
 **Méthode de développement** : 
-Chacun travaille sur son vps et déploie lorsque le résultat est correct.        
+Chacun travaille sur son vps et déploie lorsque le résultat est correct. A la fin du projet, on répartira les services sur les VPS de la maniére indiqué dans l'analyse.               
 L'outil **Docker** a été utilisé pour tous les services. Chacun service est réalisé avec un _Dockerfile_ et lorsqu'il y a plus d'un Dockerfile, on utilise _Docker-compose_.      
 ### Schéma ?         
 Je demanderai au prof plus d'infos. ("_Un schéma commenté reprend l’ensemble des étapes et les outils utilisés._")                 
