@@ -105,12 +105,14 @@ Chaque département est séparé en groupes différents (chaque groupe a un num�
 |        Poste         |   Type    | Numéro |
 | :------------------: | :-------: | :----: |
 |      Direction       |   Fixe    |  100   |
-|     Secrétariat      | SoftPhone |  200   |
-| Comptabilité Géneral |   Fixe    |  300   |
+|     Secrétariat      | Softphone |  200   |
+COMPTA - 300 à 399
+| Comptabilité Général |   Fixe    |  300   |
 |     Comptable 1      |   Fixe    |  301   |
 |     Comptable 2      |   Fixe    |  302   |
-|       Atelier        |   Fixe    |  410   |
-|        Hangar        |   Fixe    |  420   |
+|       Atelier        |   Fixe    |  401-419   |
+|        Hangar        |   Fixe    |  420-439   |
+COMPTA - 500 à 699
 |     Commerciaux      |   Fixe    |  500   |
 |     Commercial 1     |  Mobile   |  551   |
 |     Commercial 2     |  Mobile   |  552   |
