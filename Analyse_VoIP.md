@@ -13,7 +13,7 @@ La demande pour le service VoIP est considérable. Depuis les spécifications du
 Les clients doivent pouvoir contacter l’entreprise en VoIP depuis Internet. Ces appels entrants doivent aboutir sur le poste VoIP de la secrétaire.
 Les communications inter-employés sont identifiées de la façon suivante :
 
-L'adresse de contact de l'entreprise est contact@woodytoys.be.
+L'adresse de contact de l'entreprise est contact@m1-5.ephec-ti.be.
 
 -   <b> Ouvriers </b> : disposent de 2 postes de téléphone IP (atelier et hangar) afin de joindre les autres départements interne.
 -   <b> Secrétaire </b> : dispose d'un Softphone pour contacter quiconque (y compris à l'extérieur).
@@ -102,24 +102,24 @@ Typiquement deux ports sont exposés:
 
 Chaque département est séparé en groupes différents (chaque groupe a un numéro différent), ce qui nous permettra de gérer les différentes communications plus facilement.
 
-|        Poste         |   Type    | Numéro |
-| :------------------: | :-------: | :----: |
-|      Direction       |   Fixe    |  100   |
-|     Secrétariat      | Softphone |  200   |
-COMPTA - 300 à 399
-| Comptabilité Général |   Fixe    |  300   |
-|     Comptable 1      |   Fixe    |  301   |
-|     Comptable 2      |   Fixe    |  302   |
-|       Atelier        |   Fixe    |  401-419   |
-|        Hangar        |   Fixe    |  420-439   |
-COMPTA - 500 à 699
-|     Commerciaux      |   Fixe    |  500   |
-|     Commercial 1     |  Mobile   |  551   |
-|     Commercial 2     |  Mobile   |  552   |
-|     Commercial 3     |  Mobile   |  553   |
-|         ...          |           |
-|     Boite vocale     |     /     |  777   |
-|  Redirection appel   |     /     | #1 XXX |
+|          Poste          |   Type    | Numéro  |
+| :---------------------: | :-------: | :-----: |
+|        Direction        |   Fixe    |   100   |
+|       Secrétariat       | Softphone |   200   |
+|   Compta - 300 à 399    |           |
+|  Comptabilité Général   |   Fixe    |   300   |
+|       Comptable 1       |   Fixe    |   301   |
+|       Comptable 2       |   Fixe    |   302   |
+|         Atelier         |   Fixe    | 401-419 |
+|         Hangar          |   Fixe    | 420-439 |
+| Commerciaux - 500 à 699 |           |
+|       Commerciaux       |   Fixe    |   500   |
+|      Commercial 1       |  Mobile   |   551   |
+|      Commercial 2       |  Mobile   |   552   |
+|      Commercial 3       |  Mobile   |   553   |
+|           ...           |           |
+|      Boite vocale       |     /     |   777   |
+|    Redirection appel    |     /     | #1 XXX  |
 
 ## Sources:
 
