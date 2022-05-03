@@ -2,10 +2,10 @@
 
 ## Arborescence SOA externe
 ```
-/
-├── named.conf
-├── m1-5.ephec-ti.be   
-└── Dockerfile  
+/DNS
+ ├── named.conf
+ ├── db.m1-5.ephec-ti.be   
+ └── Dockerfile  
 ```
 ### Détails : 
 * named.conf
@@ -44,37 +44,61 @@ Le fichier **`named.conf`** contient la configuration du service DNS. Il commenc
 `allow-transfer { none; }` Désactivé afin qu'aucun autre serveur ne puisse accéder aux fichiers de zone.    
 `allow-recursion { none; };     
     recursion no;`        Désactivé car ce n'est pas le résolveur.        
-* m1-5.ephec-ti.be
+* db.m1-5.ephec-ti.be
 ```
 $ORIGIN m1-5.ephec-ti.be.
 $TTL 604800
 @       IN      SOA     ns.m1-5.ephec-ti.be. root.m1-5.ephec-ti.be. (
-                        1           ; Serial
+                        2           ; Serial
                         604800      ; Refresh
                         86400       ; Retry
                         2419200     ; Expire
                         604800 )    ; Negative Cache TTL
 
-@    IN     NS    ns.m1-5.ephec-ti.be.
-@    IN     A     176.96.231.207
-ns   IN     A     176.96.231.207
-www  IN     A     176.96.231.207
+; name server => RR de type NS
+@       IN      NS      ns.m1-5.ephec-ti.be.
+
+; name servers => RR de type A
+@       IN      A       176.96.231.207
+ns      IN      A       176.96.231.207
+
+; service WEB
+www     IN      A       176.96.231.209
+b2b     IN      A       176.96.231.209
+
+; Mail
+mail    IN      A       176.96.231.209
+smtp    IN      CNAME   mail
+imap    IN      CNAME   mail
 ```
-**`m1-5.ephec-ti.be`** est le fichier de zone qui contient tous les enregistrements pour chaque domaine de la zone. Il permet donc d'indiquer au serveur DNS ce qu'il doit faire.   
+**`db.m1-5.ephec-ti.be`** est le fichier de zone qui contient tous les enregistrements pour chaque domaine de la zone. Il permet donc d'indiquer au serveur DNS ce qu'il doit faire.   
 
 # CRUD      
 
 Afin de réaliser une quelconque modification, il suffit d'aller ajouter/éditer/supprimer des lignes de code dans les fichiers démontrés précédemment.   
 Exemples :   
--Si on souhaite ajouter une zone, on doit aller dans le fichier **`named.conf`** et ajouter la zone à la fin du fichier.
--Si on souhaite ajouter une "RR", on doit aller dans le fichier **`m1-5.ephec-ti.be`** et ajouter la "RR".    
+-Si on souhaite ajouter une zone, on doit aller dans le fichier **`named.conf`** et ajouter la zone à la fin du fichier. Exemple :     
+```
+zone "exemple.ephec-ti.be" {
+    type master;
+    file "/etc/bind/zones/exemple.ephec-ti.be";
+};
+```            
 
+-Si on souhaite ajouter une "RR", on doit aller dans le fichier **`db.m1-5.ephec-ti.be`** et ajouter la "RR". Par exemple, l'ajout d'un site web "exemple" se ferait en ajoutant une ligne dans la section `web` du fichier `db.m1-5.ephec-ti.be` :       
+
+```
+; service WEB
+www     IN      A       176.96.231.209
+b2b     IN      A       176.96.231.209
+exemple IN      A       176.96.231.209
+``` 
 Si on souhaite appliquer les modifications, on peut le faire en redémarrant le docker avec les commandes suivantes :   
 ```
 docker stop <nom du conteneur>
 docker start <nom du conteneur>
 ```     
-
+Pour mettre à jour "BIND9", il faut aller chercher les mises à jour disponibles en ligne avec la commande `apt-get update && sudo apt-get upgrade` et puis installer les nouveaux packages avec la commande `apt-get install bind9 bind9-doc dnsutils`.
 # Troubleshooting      
 
 On peut reconstruire l'image en utilisant la commande `docker build -t soa_ext .`.    
