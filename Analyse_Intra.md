@@ -1,7 +1,13 @@
 En cours
 -----------------------
 # Besoins techniques :    
-Les services du réseau interne se composent d'un site web local, d'une base de données et d'un résolveur et SOA interne.     
+D'après le cahier des charges, on peut déduire qu'il faudra mettre en place les éléments suivants.      
+* Serveur SOA interne
+* Serveur résolveur
+* Adressage IP adéquat
+* Gestion des identités des employés au niveau des services internes
+* Serveur web "ERP"
+* Si possible, un contrôle de trafic web généré par les employés
 
 # Solutions possibles :    
 * DNS :   
@@ -21,20 +27,22 @@ Les services du réseau interne se composent d'un site web local, d'une base de 
 # Eléments/étapes de configuration à implémenter :       
 
 ### DNS Resolveur
- (-Créer un dockerfile)     
- -Configurer les fichiers pour le DNS Resolveur     
+ (-Créer un dockerfile)         
  -Configurer le fichier named.conf pour le DNS Resolveur     
  
 ### SOA Interne
- (-Créer un dockerfile)     
- -Configurer les fichiers pour le SOA interne    
+ (-Créer un dockerfile)         
  -Créer les fichiers de configuration nécessaires     
- -Créer un fichier "zoning" pour la zone SOA     
- (-Créer un fichier " reverse zoning" pour la zone SOA)     
+ -Créer un fichier de zone     
+ -Créer un fichier de zone inverse    
 
 ### MySQL
+(-Créer un dockerfile)         
  -Installer MySQL     
- -Configurer adéquatement     
+ -Créer des utilisateurs 
+### Web
+(-Créer un dockerfile)          
+ -Configurer Apache adéquatement 
 # Schéma du réseau de l'entreprise :
 ![image](https://user-images.githubusercontent.com/56149268/163598753-e5bf2cb0-c0cf-48a9-89ac-a6d82104d835.png)
 
