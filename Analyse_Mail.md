@@ -87,6 +87,8 @@ Nous utiliserons, afin d'avoir la même chose que dans les autres services, **My
 -Créer un dockerfile permettant l'installation rapide des services       
 -Créer la config du service Postfix et Dovecot             
 -Créer la config de la DB         
+## Schéma
+![image](https://user-images.githubusercontent.com/56149268/163598753-e5bf2cb0-c0cf-48a9-89ac-a6d82104d835.png)
 ## Sources :     
 * https://cloudzy.com/5-best-mail-servers-for-linux/
 * http://linuxconsultant.info/tutorials/linux-mail-server-software.html
