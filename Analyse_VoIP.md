@@ -109,8 +109,8 @@ Chaque département est séparé en groupes différents (chaque groupe a un num�
 | Comptabilité Géneral |   Fixe    |  300   |
 |     Comptable 1      |   Fixe    |  301   |
 |     Comptable 2      |   Fixe    |  302   |
-|       Atelier        |   Fixe    |  401   |
-|        Hangar        |   Fixe    |  402   |
+|       Atelier        |   Fixe    |  410   |
+|        Hangar        |   Fixe    |  420   |
 |     Commerciaux      |   Fixe    |  500   |
 |     Commercial 1     |  Mobile   |  551   |
 |     Commercial 2     |  Mobile   |  552   |
