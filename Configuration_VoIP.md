@@ -37,3 +37,13 @@ srvlookup=yes           ; Activer la recherche DNS pour les appels sortants
 localnet=172.16.1.0/255.255.255.0    ; Réseau local du serveur de VOIP
 externip=176.96.231.207  ; Adresse IP publique du serveur VOIP (Naté via docker)
 ```
+
+
+asterisk -rvvvv # Ouvrir CLI asterisk
+
+# dans le CLI :
+sip show peers 
+sip show users
+ 
+sip reload
+dialplan reload
