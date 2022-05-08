@@ -2,10 +2,10 @@
 
 La configuration d'Asterisk s'articule sur les fichiers de configuration suivants :
 
-/etc/asterisk/sip.conf : Configuration globale d'Asterisk
-/etc/asterisk/users.conf : Configuration des utilisateurs
-/etc/asterisk/extensions.conf : Configuration du Dialplan
-/etc/asterisk/voicemail.conf : Configuration des messageries
+* /etc/asterisk/sip.conf : Configuration globale d'Asterisk <br>
+* /etc/asterisk/users.conf : Configuration des utilisateurs <br>
+* /etc/asterisk/extensions.conf : Configuration du Dialplan <br>
+* /etc/asterisk/voicemail.conf : Configuration des messageries <br>
 
 ⚠️ Chaque modification dans la configuration devra être suivie par la commande :
 
