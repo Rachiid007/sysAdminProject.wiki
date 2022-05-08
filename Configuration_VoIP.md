@@ -35,5 +35,5 @@ tcpbindaddr=0.0.0.0     ; Ecoute TCP sur toutes les interfaces sur le port par d
 srvlookup=yes           ; Activer la recherche DNS pour les appels sortants
 
 localnet=172.16.1.0/255.255.255.0    ; Réseau local du serveur de VOIP
-externip=176.96.231.207  ; Adresse IP publique (NATé via docker) du serveur VOIP
+externip=176.96.231.207  ; Adresse IP publique du serveur VOIP (Naté via docker)
 ```
