@@ -107,6 +107,12 @@ sip 		IN	    A	    176.96.231.207
 ```
 <br>
 
+### Vérifier que le fichier de zone et de configuration respecte la syntaxe :
+```
+named-checkzone m1-5.ephec-ti.be /var/lib/bind/db.m1-5.ephec-ti.be
+named-checkconf /etc/bind/named.conf
+```
+
 Configurer la [clé RNDC](https://tecadmin.net/configure-rndc-for-bind9/).
 
 ## Checklist de validation
