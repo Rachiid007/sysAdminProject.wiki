@@ -41,7 +41,7 @@ externip=176.96.231.207  ; Adresse IP publique du serveur VOIP (Naté via docker
 
 asterisk -rvvvv # Ouvrir CLI asterisk
 
-# dans le CLI :
+Dans le CLI :
 sip show peers 
 sip show users
  
