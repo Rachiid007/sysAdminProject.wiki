@@ -105,9 +105,14 @@ _sip._udp	SRV     0       0       5060        sip
 _sip._tcp 	SRV     0       0       5060        sip
 sip 		IN	    A	    176.96.231.207
 ```
-<br>
 
-### Vérifier que le fichier de zone et de configuration respecte la syntaxe :
+* Créer l'image Docker et la lancer :
+```shell
+docker build -t soa_ext .
+sudo docker run -d --name=SOA_EXT --restart=always -p 53:53/udp -p 53:53/tcp soa_ext
+```
+
+* Vérifier que le fichier de zone et de configuration respecte la syntaxe :
 ```
 named-checkzone m1-5.ephec-ti.be /var/lib/bind/db.m1-5.ephec-ti.be
 named-checkconf /etc/bind/named.conf
