@@ -6,7 +6,7 @@ D'après le cahier des charges, on peut déduire qu'il faudra mettre en place le
 * Serveur résolveur
 * Adressage IP adéquat
 * Gestion des identités des employés au niveau des services internes
-* Serveur web "ERP"
+* Un cloud
 * Si possible, un contrôle de trafic web généré par les employés
 
 # Solutions possibles :    
