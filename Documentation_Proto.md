@@ -65,4 +65,14 @@ sudo docker system prune -a
 ```
 
 ## Guide de déploiement :
+- DNS :
+Placez-vous dans le dossier `DMZ/DNS` et executer la commande : `sudo docker run -d --name=SOA_EXT --restart=always -p 53:53/udp -p 53:53/tcp soa_ext`.
 
+- Web :
+Placez-vous dans le dossier `DMZ/Web` et executer la commande : `docker-compose up -d`
+
+- Mail : 
+
+- VoIP : Placez-vous dans le dossier `DMZ/VoIP` et executer la commande : `docker-compose up -d`
+
+- Intranet : 
