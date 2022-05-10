@@ -76,3 +76,43 @@ Placez-vous dans le dossier `DMZ/Web` et executer la commande : `docker-compose 
 - VoIP : Placez-vous dans le dossier `DMZ/VoIP` et executer la commande : `docker-compose up -d`
 
 - Intranet : 
+
+Une fois que le container est créé, il est possible de se rendre à l'intérieur de celui-ci
+```
+docker exec -ti NOM_CONTAINER /bin/bash
+```
+
+
+## Troubleshooting
+
+- Une fois exécuté, il est possible de voir quel conteneur est créé, ainsi que son état.
+```shell
+docker ps -a
+````
+
+- Vous pouvez également voir les diverses images disponibles.
+```shell
+docker images
+````
+
+- Vous pouvez aussi voir les logs des différents conteneurs.
+```shell
+docker logs CONTAINER_ID
+````
+
+
+## Erreurs fréquentes
+Plusieurs erreurs peuvent apparaitre lors de la création / du lancement des différents services. Voici une liste non-exhaustive :
+
+
+* Il se peut que le container n'arrive pas à se créer lorsque nous exécutons le ```docker-compose```.
+
+    Cela peut être dû à plusieurs choses ; l'erreur est généralement suffisement détaillée dans l'invite de commande, je vous conseille donc de lire les détails de celle-ci et adapter vos codes en conséquence. Pour se faire, executer simplement la commande sans le `-d`.
+
+* Il se peut que le container ne se lance pas, et affiche ```exited``` lorsque l'on fait ```docker ps -a```.
+
+    Cela signifie que les commandes (se trouvant dans le docker-compose ou dans le Dockerfile) ou que les fichiers copiés à l'intérieur du container ne s'exécutent pas comme prévu - font crash le container. Pour débuguer chaque service, je vous renvoie vers leur documentation au niveau du Troubleshooting ; [[DNS|https://github.com/Rachiid007/sysAdminProject/wiki/Documentation_DNS]], 
+ [[Web|https://github.com/Rachiid007/sysAdminProject/wiki/Documentation_Web]], 
+[[Intranet|https://github.com/Rachiid007/sysAdminProject/wiki/Documentation_Intra]], 
+[[Mail|https://github.com/Rachiid007/sysAdminProject/wiki/Documentation_Mail]], 
+[[VoIP|https://github.com/Rachiid007/sysAdminProject/wiki/Documentation_VoIP]].
