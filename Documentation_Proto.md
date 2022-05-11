@@ -1,15 +1,34 @@
 # Documentation Prototype
 
 ## Guide de maintenance :
+Ce guide est là pour vous aidez à vous repérer si c'est la 1er fois.
 
 1. Cloner le repo :
-
 ```
 git clone https://github.com/Rachiid007/sysAdminProject
 ```
-2. Ouvrez une session dans votre VPS avec Putty ou SSH via votre clé publique/privée.
+2. Installer Putty sur votre machine et connecter vous à vôtre VPS.
+3. Connectez-vous à l'aide de SSH pour les prochaines fois.
 
-3. Installer [Docker sur le VPS](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository)
+3.1. Déplacez-vous dans le dossier `.ssh`
+```
+cd .ssh
+```
+
+3.2. Générer une clé :
+```
+ssh-keygen
+```
+
+3.3. ⚠️ Placez la clé publique dans `authorized_keys`, car ce fichier contiendra toutes les clés publiques.
+```
+cat id_rsa.pub >> authorized_keys
+```
+
+3.4. Allez-y sur votre Windows et crée un fichier par exemple `id_rsa` ⚠️ pas d'extension à la fin ! Et inserez dedans votre clé privé.
+Ouvrez un Terminal depuis où se trouve le fichier `id_rsa` et tapez la commande `ssh -i id_rsa <USER>@<IP-VPS>`.
+
+4. Installer [Docker et docker-compose sur le VPS](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository)
 
 ### Commandes Docker utile :
 
