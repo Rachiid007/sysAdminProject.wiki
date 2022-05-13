@@ -8,6 +8,15 @@ Ce guide est là pour vous aidez à vous repérer si c'est la 1er fois.
 git clone https://github.com/Rachiid007/sysAdminProject
 ```
 2. Installer Putty sur votre machine et connecter vous à vôtre VPS.
+
+![image](https://user-images.githubusercontent.com/91373823/168287579-23d0fab8-9031-49e5-9149-b58fbaea4515.png)
+
+Puis, un Terminal s'ouvrira et vous demandera votre identifiant et votre mot de passe.
+
+![image](https://user-images.githubusercontent.com/91373823/168288080-5192917c-e580-479e-8e73-138d3eb765f6.png)
+
+Pour simplifier ce processus, nous utiliserons des clés SSH privées/publiques pour les futures connexions.
+
 3. Connectez-vous à l'aide de SSH pour les prochaines fois.
 
 3.1. Déplacez-vous dans le dossier `.ssh`
@@ -82,6 +91,71 @@ Reset Docker sur Ubuntu: Attention, tous les containers, images, volumes et netw
 ```shell
 sudo docker system prune -a
 ```
+
+6. Firewall
+UFW, ou Uncomplicated Firewall, est une interface de gestion de pare-feu simplifiée qui masque la complexité des technologies de filtrage de paquets de niveau inférieur telles que iptables et nftables.
+
+Uncomplicated Firewall est pré-installé sous Ubuntu (donc sur nos VPS), mais en cas de besoin, vous devrez simplement installer le paquet ufw.
+```
+sudo apt-get install ufw
+```
+
+L'outil UFW n'est pas activé par défaut, il vous faut donc avoir les droits administrateur en ligne de commande.
+
+Vérifier le statut actuel (actif ou inactif) :
+```
+sudo ufw status
+```
+
+Activer UFW : ( c'est à dire appliquer les règles définies)
+```
+sudo ufw enable
+```
+
+Désactiver UFW : (c'est à dire ne plus appliquer les règles définies)
+```
+sudo ufw disable
+```
+
+Gestion des règles par défaut :
+
+Lorsque UFW est activé, par défaut le trafic entrant est refusé et le trafic sortant est autorisé. C'est en général le réglage à privilégier, cependant vous pouvez tout de même modifier ces règles.
+
+En ce qui nous concerne, puisque nous avons des services, nous devons autoriser le trafic entrant mais pas n'importe lequel, c'est à nous de bien réfléchir à ce qu'on doit laisser passer ou non.
+
+Autoriser le trafic entrant suivant les règles par défaut :
+```
+sudo ufw default allow
+```
+
+Refuser le trafic entrant suivant les règles par défaut :
+```
+sudo ufw default deny
+```
+
+Autoriser le trafic sortant suivant les règles par défaut :
+```
+sudo ufw default allow outgoing
+```
+
+Refuser le trafic sortant suivant les règles par défaut :
+```
+sudo ufw default deny outgoing
+```
+
+* Ajouter/supprimer des règles
+
+Autoriser une connexion entrante :
+```
+sudo ufw allow [règle]
+```
+
+Refuser une connexion entrante :
+```
+sudo ufw deny [règle]
+```
+
+<hr>
 
 ## Guide de déploiement :
 - DNS :
