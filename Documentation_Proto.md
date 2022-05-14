@@ -1,13 +1,14 @@
 # Documentation Prototype
 
 ## Guide de maintenance :
-Ce guide est là pour vous aidez à vous repérer si c'est la 1er fois.
+Ce guide vous explique comment mettre à jour et configurer adéquatement un VPS vierge.
 
-1. Cloner le repo :
+### 1. Cloner le repo :
 ```
 git clone https://github.com/Rachiid007/sysAdminProject
 ```
-2. Installer Putty sur votre machine et connecter vous à vôtre VPS.
+
+### 2. Installer [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) sur votre machine et connecter vous à vôtre VPS.
 
 ![image](https://user-images.githubusercontent.com/91373823/168287579-23d0fab8-9031-49e5-9149-b58fbaea4515.png)
 
@@ -15,13 +16,26 @@ Puis, un Terminal s'ouvrira et vous demandera votre identifiant et votre mot de 
 
 ![image](https://user-images.githubusercontent.com/91373823/168288080-5192917c-e580-479e-8e73-138d3eb765f6.png)
 
-Pour simplifier ce processus, nous utiliserons des clés SSH privées/publiques pour les futures connexions.
+Une fois que vous avez ouvert une session, vous devriez voir une fenêtre comme celle-ci :
 
-3. Connectez-vous à l'aide de SSH pour les prochaines fois.
+![image](https://user-images.githubusercontent.com/91373823/168418766-c3ca06c0-b073-4993-bff3-9638b73dafb6.png)
+
+
+Pour simplifier ce processus, nous utiliserons l'authentification par clé SSH pour les futures connexions.
+
+### 3. Authentification par clé SSH.
 
 3.1. Déplacez-vous dans le dossier `.ssh`
 ```
 cd .ssh
+```
+
+S'il n'existe pas, créez-le et aussi créez le fichier "autoried_keys" qui contiendra vos clés publiques.
+```
+mkdir .ssh
+touch .ssh/authorized_keys
+chmod 700 .ssh
+chmod 600 .ssh/authorized_keys
 ```
 
 3.2. Générer une clé :
@@ -34,16 +48,35 @@ ssh-keygen
 cat id_rsa.pub >> authorized_keys
 ```
 
-3.4. Allez-y sur votre Windows et crée un fichier par exemple `id_rsa` ⚠️ pas d'extension à la fin ! Et inserez dedans votre clé privé.
+3.4. Allez-y sur **votre Hôte** (pas dans le VPS) et crée un fichier par exemple `id_rsa` ⚠️ pas d'extension à la fin ! Et inserez dedans votre clé privé.
 Ouvrez un Terminal depuis où se trouve le fichier `id_rsa` et tapez la commande `ssh -i id_rsa <USER>@<IP-VPS>`.
 
-4. Installer [Docker et docker-compose sur le VPS](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository)
+### 4. Mises à jour.
+Récupérez la liste des packages à mettre à jour.
+```
+sudo apt update
+```
 
-### Commandes Docker utile :
+Mettez à jour votre système :
+```
+sudo apt full-upgrade
+```
+Cette commande est intelligente car elle met à jour les paquets existants et gère les dépendances donc si de nouveaux paquets doivent être installés, ils le seront et ceux non utilisés seront supprimés.
 
-### images
+Finalement, redémarrez votre système :
+```
+sudo reboot
+```
 
+### 5. Installer [Docker et docker-compose](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository) sur le VPS.
+
+### 6. Commandes Docker utile :
+Les commandes qui nous ont le plus servi dans le projet.
+
+<details>
+<summary>Images</summary>
 1. Créer une image 
+
 ```shell
 docker build -t NOM_IMAGE .
 ```
@@ -52,8 +85,10 @@ docker build -t NOM_IMAGE .
 ```shell
 docker rmi NOM_IMAGE
 ```
+</details>
 
-### Containers
+<details>
+<summary>Containers</summary>
 
 1. Démarrer un container
 ```shell
@@ -80,6 +115,7 @@ docker logs NOM_CONTAINER
 ```shell
 docker exec -ti NOM_ID /bin/bash
 ```
+</details>
 
 Donner un tag à l'image avant de l'envoyer sur le repo :
 
@@ -92,7 +128,7 @@ Reset Docker sur Ubuntu: Attention, tous les containers, images, volumes et netw
 sudo docker system prune -a
 ```
 
-6. Firewall
+### 7. Firewall
 UFW, ou Uncomplicated Firewall, est une interface de gestion de pare-feu simplifiée qui masque la complexité des technologies de filtrage de paquets de niveau inférieur telles que iptables et nftables.
 
 Uncomplicated Firewall est pré-installé sous Ubuntu (donc sur nos VPS), mais en cas de besoin, vous devrez simplement installer le paquet ufw.
