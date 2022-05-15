@@ -131,6 +131,9 @@ sudo docker system prune -a
 ### 7. Firewall
 UFW, ou Uncomplicated Firewall, est une interface de gestion de pare-feu simplifiée qui masque la complexité des technologies de filtrage de paquets de niveau inférieur telles que iptables et nftables.
 
+<details>
+<summary>Commandes</summary>
+
 Uncomplicated Firewall est pré-installé sous Ubuntu (donc sur nos VPS), mais en cas de besoin, vous devrez simplement installer le paquet ufw.
 ```
 sudo apt-get install ufw
@@ -190,6 +193,25 @@ Refuser une connexion entrante :
 ```
 sudo ufw deny [règle]
 ```
+
+</details>
+
+### 8. fail2ban
+Installer et demarrer le service fail2ban
+
+Il bloque les adresses IP appartenant à des hôtes qui tentent de casser la sécurité du système, pendant une période configurable (mise en quarantaine).
+Il ralentit les attaques par force brute, de même que les attaques par déni de service et est également capable de bloquer les attaques distribuées.
+
+Installer le package :
+```
+sudo apt install fail2ban -y
+```
+
+Démarrer le service
+```
+service fail2ban start
+```
+
 
 <hr>
 
