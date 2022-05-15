@@ -8,13 +8,10 @@ On utilise des images quand on a juste besoin de lancer un seul service comme `D
 Tant dis que pour les services `Web`, `Mail` et `Intranet` nous avons eu recours à des `dockers-compose` car les conteneurs doivent interagir entre eux.
 
 
-Compose est un outil permettant de définir et d'exécuter des applications Docker multi-conteneurs. Avec Compose, vous utilisez un fichier YAML pour configurer les services de votre application. Ensuite, avec une seule commande, vous créez et démarrez tous les services de votre configuration.
-
-
-### Dockerfiles
+## Dockerfiles
 Les Dockerfiles sont des fichiers qui permettent de construire une image Docker adaptée à nos besoins, étape par étape.
 
-Voiçi un example du `Dockerfile DNS Public` :
+Voiçi un example du `Dockerfile DNS` :
 ```
 FROM ubuntu:20.04
 
@@ -39,11 +36,22 @@ Construire l'image et lui donner un tag :
 docker build -t <nom de l'image> .
 ```
 
-lancer l'image
+Lancer l'image
 ```
 docker run <nom de l'image> -p53:53
 ```
 
+Afficher les conteneurs qui tournent.
+```
+docker ps
+```
+
+Interagir avec un conteneur
+```
+docker exec -ti <container-id> /bin/bash
+```
+
+### Les instruction Dockerfile les plus importantes [1]
 | Instruction | Description | Commentaire |
 |:-:|:-:|:-:|
 |FROM|Définir l’image de base|Doit apparaître comme la première instruction ; une seule entrée par stade de build|
@@ -58,3 +66,50 @@ docker run <nom de l'image> -p53:53
 |ENTRYPOINT|Définit la commande par défaut pour le lancement du conteneur | Une seule entrée par stade de build|
 |EXPOSE|Définit les assignations de port pour le conteneur exécuté | Les ports doivent être exposés lors du lancement du conteneur|
 |VOLUME|Inclut le répertoire dans l’image en tant que volume lors du lancement du conteneur dans le système hôte|—|
+
+
+## Docker volume [2]
+Avec un volume Docker, vous pouvez partager des données entre vos conteneurs ou sauvegarder les données d’un conteneur Docker de façon permanente.
+
+### Le système de fichiers Docker
+Pour comprendre les volumes Docker, il est essentiel de savoir comment fonctionne le système de fichiers Docker.
+
+Une image Docker est constituée de plusieurs couches, chacune d’elles en lecture seule. Pour toute image lancée depuis un conteneur, Docker ajoute une nouvelle couche inscriptible au système. Dans Docker, ce service est connu sous le nom d’« Union File System ».
+
+Chaque fois qu’un fichier est modifié, Docker crée une copie de celui-ci à partir des couches en lecture seule, qu’il ajoute à la couche inscriptible supérieure. Le fichier original (en lecture seule) n’est donc pas modifié.
+
+En supprimant un conteneur, vous perdrez également sa couche inscriptible supérieure. Cela signifie que toute modification effectuée après le lancement du conteneur est alors supprimée.
+
+
+### Résoudre les problèmes grâce aux volumes Docker
+
+Un volume de conteneur vous permet de conserver vos données, même en cas de suppression d’un conteneur Docker. Il s’agit également d’une solution pratique pour l’échange de données entre l’hôte et le conteneur.
+
+Nous vous conseillons d’opter pour un volume de conteneur Docker pour effectuer les opérations suivantes :
+
+- transférer des données vers un conteneur Docker ;
+- enregistrer des données depuis un conteneur Docker ;
+- partager des données entre vos conteneurs Docker.
+
+Les volumes Docker n’appartiennent pas à l’« Union File System » (avec son accès en lecture seule et sa couche inscriptible). Un volume consiste plutôt en un dossier que se partagent le conteneur et l’ordinateur hôte. Plusieurs conteneurs peuvent également se partager un même volume.
+
+
+## docker network
+Tout d'abord, lorsque vous installez Docker pour la première fois, il crée automatiquement 
+un réseau bridge nommé bridge connecté à l'interface réseau docker0 ( consultable avec la commande ip addr show docker0 ).
+Chaque nouveau conteneur Docker est automatiquement connecté à ce réseau, sauf si un réseau personnalisé est spécifié.
+
+Par ailleurs, le réseau bridge est le type de réseau le plus couramment utilisé. 
+Il est limité aux conteneurs d'un hôte unique exécutant le moteur Docker. Les conteneurs qui utilisent ce driver, 
+ne peuvent communiquer qu'entre eux, cependant ils ne sont pas accessibles depuis l'extérieur.
+
+Docker bridge network
+Pour que les conteneurs sur le réseau bridge puissent communiquer ou être accessibles du monde extérieur, vous devez configurer le mappage de port.
+
+
+<hr>
+
+## Sources :
+
+1. https://www.ionos.fr/digitalguide/serveur/know-how/dockerfile/
+2. https://www.ionos.fr/digitalguide/serveur/know-how/volumes-de-conteneurs-docker/
