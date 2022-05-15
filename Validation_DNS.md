@@ -4,36 +4,61 @@ Afin de valider le service DNS public, nous devons procéder à des tests pour n
 
 ## Checklist de validation
 
-1. Ping
+### 1. Ping
 
-L'objectif est de tout d'abord test la joignabilité du seveur.
+Tester la joignabilité du seveur.
 ```
-ping 176.96.231.207
-```
-
-2. Dig
-
-L'utilitaire dig permet de faire des requêtes DNS évoluées et fournit un maximum d'informations sur la requête. Il est très utile pour vérifier la bonne configuration d'un serveur DNS.
-
-Requête sur le champ "A" du nom www.m1-5.ephec-ti.be auprès du serveur DNS 176.96.231.207 :
-```
-dig @176.96.231.207 www.m1-5.ephec-ti.be A
+ping -c 4 176.96.231.207
 ```
 
-Requête sur la champ "MX" du nom m1-5.ephec-ti.be auprès du serveur DNS 176.96.231.207 :
+Résultat attendu :
 ```
-dig @176.96.231.207 m1-5.ephec-ti.be MX
-```
-
-Requête sur tous les champs du nom m1-5.ephec-ti.be auprès du serveur DNS 176.96.231.207 :
-```
-dig @176.96.231.207 m1-5.ephec-ti.be ANY
+--- 176.96.231.207 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3006ms
+rtt min/avg/max/mdev = 26.852/59.338/148.278/51.442 ms
 ```
 
+### 2. Dig
+
+Effectue une recherche DNS en interrogeant des serveurs de noms et en vous affichant le résultat.
+
 ```
-dig @176.96.231.207 -t NS m1-5.ephec-ti.be
+dig ns.m1-5.ephec-ti.be
 ```
 
-3. NSlookup
+Réponse attendue :
+```
+; <<>> DiG 9.16.1-Ubuntu <<>> ns.m1-5.ephec-ti.be
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 26874
+;; flags: qr rd ad; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
+;; WARNING: recursion requested but not available
 
-`nslookup m1-5.ephec-ti.be`
+;; QUESTION SECTION:
+;ns.m1-5.ephec-ti.be.           IN      A
+
+;; ANSWER SECTION:
+ns.m1-5.ephec-ti.be.    0       IN      A       176.96.231.207
+
+;; Query time: 0 msec
+;; SERVER: 172.24.112.1#53(172.24.112.1)
+;; WHEN: Sun May 15 22:48:32 CEST 2022
+;; MSG SIZE  rcvd: 72
+```
+
+### 3. NSlookup
+Permet d'interroger les serveurs DNS pour obtenir les informations définies pour un domaine déterminé.
+```
+nslookup m1-5.ephec-ti.be
+```
+
+Réponse attendue :
+```
+Server:         172.24.112.1
+Address:        172.24.112.1#53
+
+Non-authoritative answer:
+Name:   m1-5.ephec-ti.be
+Address: 176.96.231.207
+```
