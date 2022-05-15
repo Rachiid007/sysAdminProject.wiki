@@ -2,7 +2,7 @@
 
 Compose est un outil permettant de définir et d'exécuter des applications Docker multi-conteneurs. Avec Compose, vous utilisez un fichier YAML pour configurer les services de votre application. Ensuite, avec une seule commande, vous créez et démarrez tous les services de votre configuration.
 
-Nous l'avons utilisé pour les services `Web`, `Mail ` et `Intranet` nous avons eu recours à des `docker-compose` car plusieurs conteneurs doivent interagir entre eux.
+Nous l'avons utilisé pour les services `Web`, `Mail ` et `Intranet` car plusieurs conteneurs doivent interagir entre eux.
 
 Voiçi un exemple d'utilisation de `docker-compose` pour le service `Web` :
 ```
