@@ -15,11 +15,13 @@ Voiçi un example du `Dockerfile DNS` :
 ```
 FROM ubuntu:20.04
 
-RUN apt-get update && apt-get full-upgrade -y \
-    apt-get install bind9 bind9utils dnsutils net-tools nano -y
+RUN apt update && apt full-upgrade -y \
+    apt install bind9 bind9utils dnsutils net-tools nano -y
 
 ENV TZ=Europe/Brussels
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+
+VOLUME /etc/bind
 
 COPY named.conf /etc/bind/named.conf
 COPY db.m1-5.ephec-ti.be /etc/bind/zones/db.m1-5.ephec-ti.be
