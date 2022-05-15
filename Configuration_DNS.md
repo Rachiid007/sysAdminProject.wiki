@@ -15,28 +15,36 @@ m1-5          IN       NS          ns.m1-5.ephec-ti.be
 ns.m1-5       IN       A           176.96.231.207
 ```
 
-**Dockerfile**
+### Dockerfile
 ```
-FROM ubuntu:latest
+# version LTS
+FROM ubuntu:20.04
 
-# Mettre à niveaux, installation de bind9 et d'outils supplémentaires au débugging
-RUN apt update && apt full-upgrade -y && apt install bind9 bind9utils dnsutils net-tools nano -y
+# Installation de bind9 et d'outils supplémentaires au débugging
+RUN apt update && apt full-upgrade -y && \
+    apt install bind9 bind9utils dnsutils net-tools nano -y
 
-#Copie du fichier de config + fichier de zone
-COPY named.conf /etc/bind/
+ENV TZ=Europe/Brussel
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+
+# Copie des fichiers d'installations préparé et configuré
+COPY named.conf /etc/bind/named.conf
 COPY db.m1-5.ephec-ti.be /etc/bind/zones/db.m1-5.ephec-ti.be
 
 # Exposition des ports de l'image sur le port 53 tcp et udp
 EXPOSE 53/udp
 EXPOSE 53/tcp
 EXPOSE 953/tcp
+EXPOSE 953/udp
+
+VOLUME /etc/bind
 
 # Commande réalisé au démarage du conteneur
 CMD ["named", "-c", "/etc/bind/named.conf", "-g"]
 ```
 <br>
 
-**named.conf**
+### named.conf
 ```
 options {
     directory "/etc/bind";
@@ -44,24 +52,37 @@ options {
     version "SECRET"; # ne pas avoir de détail sur le Serveur !
 
     # Active le DNSsec
-    dnssec-enable yes;
-    dnssec-validation yes;
+    # dnssec-enable yes;
+    # dnssec-validation yes;
+    # dnssec-lookaside auto;
 
     # Ecoute sur le port 53 en IPv4
-    listen-on port 53 { any; };
+    listen-on {
+        any;
+     };
 
     # Refus d'écoute en IPv6
-    listen-on-v6 { none; };
+    listen-on-v6 {
+        none;
+        };
 
-    allow-query { any; };
+    allow-query {
+        any;
+        };
 
     # Aucun autre serveur ne peut accéder aux fichiers de zone.
-    allow-transfer { none; };
+    allow-transfer {
+        none;
+        };
 
-    pid-file "/var/run/named/named.pid";
+    allow-update {
+        none;
+        };
 
     # N'est pas le résolveur donc refus de la récursion
-    allow-recursion { none; };
+    allow-recursion {
+        none;
+        };
     recursion no;
 };
 
@@ -73,16 +94,17 @@ zone "m1-5.ephec-ti.be" {
 ```
 <br>
 
-**db.m1-5.ephec-ti.be**
+### db.m1-5.ephec-ti.be
 ```
 $ORIGIN m1-5.ephec-ti.be.
-$TTL 604800
+$TTL 3600      ; 1 hour
 @       IN      SOA     ns.m1-5.ephec-ti.be. root.m1-5.ephec-ti.be. (
-                        2           ; Serial
-                        604800      ; Refresh
-                        86400       ; Retry
-                        2419200     ; Expire
-                        604800 )    ; Negative Cache TTL
+                                1          ; serial -> incrémentemente de 1 à chaque modification
+                                3600       ; refresh (1 hour)
+                                3000       ; retry (50 minutes)
+                                4619200    ; expire (7 weeks 4 days 11 hours 6 minutes 40 seconds)
+                                604800     ; minimum (1 week)
+                                )
 
 ; name server => RR de type NS
 @       IN      NS      ns.m1-5.ephec-ti.be.
@@ -91,31 +113,92 @@ $TTL 604800
 @       IN      A       176.96.231.207
 ns      IN      A       176.96.231.207
 
+; name servers => RR de type AAAA
+; @       IN      AAAA    2a01:4f8:1c:c0a::1
+; ns      IN      AAAA    2a01:4f8:1c:c0a::1
+
 ; service WEB
 www     IN      A       176.96.231.209
 b2b     IN      A       176.96.231.209
 
 ; Mail
-mail    IN      A       176.96.231.209
-smtp    IN      CNAME   mail
-imap    IN      CNAME   mail
+mail        IN      A       176.96.231.209
+smtp        IN      CNAME   mail
 
 ; VoIP
-_sip._udp	SRV     0       0       5060        sip
-_sip._tcp 	SRV     0       0       5060        sip
-sip 		IN	    A	    176.96.231.207
+_sip._udp       SRV     0       0       5060        sip
+_sip._tcp       SRV     0       0       5060        sip
+sip             IN      A       176.96.231.207
 ```
 
-* Créer l'image Docker et la lancer :
+### Créer l'image Docker et la lancer
 ```shell
 docker build -t soa_ext .
-sudo docker run -d --name=SOA_EXT --restart=always -p 53:53/udp -p 53:53/tcp soa_ext
+docker run -d --name=SOA_EXT --restart=always -p 53:53/udp -p 53:53/tcp -p 953:953/tcp -p 953:953/udp soa_ext
 ```
 
-* Vérifier que le fichier de zone et de configuration respecte la syntaxe :
+### Configurer la [clé RNDC](https://tecadmin.net/configure-rndc-for-bind9/).
+1. Générer la clé RNDC.
 ```
-named-checkzone m1-5.ephec-ti.be /var/lib/bind/db.m1-5.ephec-ti.be
+rndc-confgen
+```
+et vous devez avoir quelque chose qui ressemble à ça :
+```
+# Start of rndc.conf
+key "rndc-key" {
+        algorithm hmac-sha256;
+        secret "P9NSf020USAJx5lyTQ8BtfModCKnENAVd984dNLd7k=";
+};
+
+options {
+        default-key "rndc-key";
+        default-server 127.0.0.1;
+        default-port 953;
+};
+# End of rndc.conf
+
+# Use with the following in named.conf, adjusting the allow list as needed:
+# key "rndc-key" {
+#       algorithm hmac-sha256;
+#       secret "P9NSf020USAJx5lyTQ8BtfModCKnENAVd984dNLd7k=";
+# };
+#
+# controls {
+#       inet 127.0.0.1 port 953
+#               allow { 127.0.0.1; } keys { "rndc-key"; };
+# };
+# End of named.conf
+```
+
+2. Créé le fichier qui contiendra cette clé.
+```
+nano /etc/bind/rndc.conf
+```
+
+3. Injecter la clé générer à l'étape 1 dans le fichier `rndc.conf`
+```
+key "rndc-key" {
+        algorithm hmac-sha256;
+        secret "P9NSf020USAJx5lyTQ8BtfModCKnENAVd984dNLd7k=";
+};
+```
+
+4. Enfin, signaler au fichier `named.conf` où se trouve notre clé
+```
+controls {
+      inet 127.0.0.1 port 953
+              allow { 127.0.0.1; } keys { "rndc-key"; };
+};
+```
+
+### Vérifier que le fichier de zone et de configuration respecte la syntaxe
+```
+named-checkzone m1-5.ephec-ti.be /etc/bind/zones/db.m1-5.ephec-ti.be
 named-checkconf /etc/bind/named.conf
 ```
 
-Configurer la [clé RNDC](https://tecadmin.net/configure-rndc-for-bind9/).
+### Redémarrez le service `named`
+```
+service named force-reload
+service named restart
+```
