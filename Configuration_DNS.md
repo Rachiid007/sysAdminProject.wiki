@@ -119,9 +119,3 @@ named-checkconf /etc/bind/named.conf
 ```
 
 Configurer la [clé RNDC](https://tecadmin.net/configure-rndc-for-bind9/).
-
-## Checklist de validation
-
-`nslookup m1-5.ephec-ti.be`
-
-`dig @176.96.231.207 -t NS m1-5.ephec-ti.be`
