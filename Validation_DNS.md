@@ -2,7 +2,7 @@
 
 Afin de valider le service DNS public, nous devons procéder à des tests pour nous assurer qu'il est correctement mis en oeuvre.
 
-## Checklist
+## Checklist de validation
 
 1. Ping
 
@@ -30,8 +30,10 @@ Requête sur tous les champs du nom m1-5.ephec-ti.be auprès du serveur DNS 176.
 dig @176.96.231.207 m1-5.ephec-ti.be ANY
 ```
 
+```
+dig @176.96.231.207 -t NS m1-5.ephec-ti.be
+```
+
 3. NSlookup
 
-```
-nslookup m1-5.ephec-ti.be
-```
+`nslookup m1-5.ephec-ti.be`
