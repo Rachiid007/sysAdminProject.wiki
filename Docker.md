@@ -1,8 +1,15 @@
 # Docker
 
-Dans le cadre de ce projet, nous avons utilisé Docker car il est plus léger qu'une machine virtuelle et les diverses configurations sont facilement transportables.
-Le conteneur virtualise seulement l'environnement d'exécution, comme le processeur, la mémoire vive ou le système de fichiers.
-Il ne virtualise pas toute la machine, notamment un nouvel OS comme pour une VM, c'est ce qui fait son succès.
+Dans le cadre du projet, nous avons utilisé Docker car il est imposé, il est moins lourd qu'une machine virtuelle et les différentes configurations sont facilement transportables.
+Le container virtualise uniquement l'environnement d'exécution, tel que le processeur, la mémoire vive ou le système de fichiers. Il ne virtualise pas l'ensemble de la machine, notamment un nouvel OS comme pour une VM, c'est ce qui fait son succès.
+
+On utilise des images quand on a juste besoin de lancer un seul service comme `DNS` et `VoIP`. Par conséquent, il faut `build` l'image et la `run`.
+
+Tant dis que pour les services `Web`, `Mail` et `Intranet` nous avons eu recours à des `dockers-compose` car les conteneurs doivent interagir entre eux.
+
+
+Compose est un outil permettant de définir et d'exécuter des applications Docker multi-conteneurs. Avec Compose, vous utilisez un fichier YAML pour configurer les services de votre application. Ensuite, avec une seule commande, vous créez et démarrez tous les services de votre configuration.
+
 
 ### Dockerfiles
 Les Dockerfiles sont des fichiers qui permettent de construire une image Docker adaptée à nos besoins, étape par étape.
@@ -27,19 +34,15 @@ EXPOSE 953/tcp
 CMD ["named", "-c", "/etc/bind/named.conf", "-g"]
 ```
 
+Construire l'image et lui donner un tag :
 ```
-docker build <nom de l'image> .
+docker build -t <nom de l'image> .
 ```
 
+lancer l'image
 ```
 docker run <nom de l'image> -p53:53
 ```
-
-
-* `FROM` permet de définir notre image de base, vous pouvez l'utiliser seulement une fois dans un Dockerfile.
-* `RUN` permet d'exécuter une commande à l'intérieur de votre image comme si vous étiez devant un shell unix.
-
-
 
 | Instruction | Description | Commentaire |
 |:-:|:-:|:-:|
