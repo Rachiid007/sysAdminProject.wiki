@@ -185,7 +185,10 @@ key "rndc-key" {
 };
 ```
 
-4. Enfin, signaler au fichier `named.conf` où se trouve notre clé
+4. Enfin, signaler au fichier `named.conf` où se trouve notre clé.
+
+Donc ajoutez ces ligne dans le fichier `named.conf`
+
 ```
 controls {
       inet 127.0.0.1 port 953
