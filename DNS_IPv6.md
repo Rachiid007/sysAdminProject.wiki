@@ -12,7 +12,7 @@ sudo nano /etc/docker/daemon.json
 ```
 {
   "ipv6": true,
-  "fixed-cidr-v6": "2001:db8:1::/64"
+  "fixed-cidr-v6": "fe80::/64"
 }
 ```
 Enregistrez le fichier.
