@@ -10,6 +10,7 @@
 * [[Documentation_DNS]]
 * [[Sécurisation_DNS]]
 * [[Validation_DNS]]
+* [[DNS_IPv6]]
 
 # Web public
 * [[Analyse_Web]]
