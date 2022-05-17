@@ -4,6 +4,7 @@
 * [[Docker-compose]]
 * [[Kubernetes]]
 * [[Monitoring]]
+* [[tips]]
 
 # DNS public
 * [[Analyse_DNS]]
