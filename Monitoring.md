@@ -9,6 +9,8 @@ Nous avons utilisé le script [check_IP_connectivity](https://github.com/Rachiid
 ns.m1-5.ephec-ti.be
 www.m1-5.ephec-ti.be
 b2b.m1-5.ephec-ti.be
+smtp.m1-5.ephec-ti.be
+sip.m1-5.ephec-ti.be
 ```
 
 3. Lancer le script.
