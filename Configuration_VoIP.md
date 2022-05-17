@@ -19,13 +19,12 @@ Le fichier `sip.conf` :
 
 [general]
 
-language=fr             ; Language par défaut pour tous les utilisateurs
+language=fr             ; Langage par défaut pour tous les utilisateurs
 
 udpbindaddr=0.0.0.0     ; Ecoute UDP sur toutes les interfaces sur le port
-tcpenable=yes           ; Activer connexions TCP
-tcpbindaddr=0.0.0.0     ; Ecoute TCP sur toutes les interfaces sur le port
+tcpenable=no           ; désactiver connexions TCP
 context=incoming
-allowguest=yes          ; autorise les appels depuis un autre demaine
+allowguest=yes          ; autorise les appels depuis un autre domaine
 srvlookup=yes           ; Activer la recherche DNS pour les appels sortants
 externip=176.96.231.207  ; Adresse IP du VPS
 localnet= 192.168.0.1
@@ -63,11 +62,11 @@ secret=XXXX                    ; Mot de passe
 mailbox = 100                  ; N° de boîte vocale
 context=Direction              ; Contexte de l’utilisateur
 
-[105](template)
+[200](template)
 fullname = Secretaire
 username = secretaire
 secret = XXXX
-mailbox = 105
+mailbox = 200
 context = Direction
 
 ...
