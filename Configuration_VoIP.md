@@ -68,9 +68,8 @@ username = secretaire
 secret = XXXX
 mailbox = 200
 context = Direction
-
-...
 ```
+
 Comme vous pouvez le voir ci-dessus, nous utilisons un Template pour les différents utilisateurs. Nous attribuons un nom, un mot de passe et et un numéro à chaque utilisateur ainsi qu'une boîte vocale.
 
 Le fichier `extensions.conf` où nous configurerons ce qu'il faut faire lors d'un appel.
