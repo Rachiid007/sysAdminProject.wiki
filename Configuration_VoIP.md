@@ -26,7 +26,7 @@ tcpenable=no           ; désactiver connexions TCP
 context=incoming
 allowguest=yes          ; autorise les appels depuis un autre domaine
 srvlookup=yes           ; Activer la recherche DNS pour les appels sortants
-externip=176.96.231.207  ; Adresse IP du VPS
+externip=176.96.231.207  ; Adresse IP du VPS (Public)
 localnet= 192.168.0.1
 localnet= 176.96.231.207
 bindport=5060
@@ -71,22 +71,62 @@ context = Direction
 
 ...
 ```
-Comme vous pouvez le voir ci-dessus, nous utilisons un template pour les différents utilisateurs. Nous attribuons un nom, un mot de passe et et un numéro à chaque utilisateur ainsi qu'une boîte vocale.
+Comme vous pouvez le voir ci-dessus, nous utilisons un Template pour les différents utilisateurs. Nous attribuons un nom, un mot de passe et et un numéro à chaque utilisateur ainsi qu'une boîte vocale.
+
+Le fichier `extensions.conf` où nous configurerons ce qu'il faut faire lors d'un appel.
+
+```
+[Direction]
+
+exten => _1[0-8]X,1,Dial(SIP/${EXTEN},40,tT)
+exten => _1[0-8]X,2,Voicemail(${EXTEN}@Direction_boite)
+
+exten => 1,1,Answer()
+exten => 1,2,VoiceMailMain(${CALLERID(num)}@Direction_boite)
+
+exten => _3XX,1,Goto(Compta,${EXTEN},1)
+exten => _4XX,1,Goto(Atelier,${EXTEN},1)
+exten => _5XX,1,Goto(Commercial,${EXTEN},1)
+
+; Appel à l'exterieur
+exten => _.,1,Dial(SIP/${EXTEN},20,t)
+
+
+[incoming]
+
+exten => contact,1,Goto(Direction,200,1)
+```
+
+Le fichier `voicemail.conf` où nous configurerons les boîtes vocales.
+```
+[general]
+maxmsg=100          ; Nombre max de message sur la Voicemail. Si elle est pleine, il n'est pas possible de rajouter des messages
+maxsecs=0           ; Durée max d'un message. ("0" = pas de limite)
+minsecs=2           ; Durée minimum d'un message
+maxlogins=3         ; Nombre max d'erreur de login
+review=no           ; Permet à l'appelant de réécouter son message avant de le transmettre à la Voicemail
+saycid=no           ; Dicte le numéro de l'appelant avant de jouer le message qu'il a laissé
+
+[Direction_boite]
+100 => 1234, Direction
+200 => 1234, Secretaire
+```
 
 <br>
+<hr>
 
 1. Entrée dans le container :
 ```
 docker exec -ti CONTAINER_ID /bin/bash
 ```
 
-2. Ouvrir CLI asterisk : 
-```shell
+2. Ouvrir CLI asterisk :
+```
 asterisk -rvvvv
 ```
 
-2. Dans le CLI : 
-```shell
+2. Dans le CLI :
+```
 sip show peers 
 sip show users
 sip reload
