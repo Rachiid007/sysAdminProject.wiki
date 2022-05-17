@@ -124,7 +124,8 @@ docker exec -ti CONTAINER_ID /bin/bash
 ```
 asterisk -rvvvv
 ```
-
+- `v` : va donner beaucoup plus de détails (baveux)
+ 
 2. Dans le CLI :
 ```
 sip show peers 
