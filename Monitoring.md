@@ -1,6 +1,6 @@
 # Monitoring
 
-Nous avons utilisé le script [check_IP_connectivity](https://github.com/Rachiid007/check_IP_connectivity) de [@Rachiid007](https://github.com/Rachiid007).
+Nous avons utilisé le script [check_connectivity](https://github.com/Rachiid007/check_IP_connectivity) de [@Rachiid007](https://github.com/Rachiid007). Nous le remercions pour l'excellence de son travail. 😝
 
 1. Faites un clone de celui-ci.
 
