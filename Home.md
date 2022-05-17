@@ -28,8 +28,8 @@
 | 19/04 | Config et Docu WEB + Sécu DNS |
 | 26/04 | Analyse Proto |
 | 03/05 | Sécu WEB + Analyse VoIP + config Proto |
-| 10/05 | docs Proto + Config VoIP |
-| 17/05 |   |
+| 10/05 | docs Proto + config Mail + Analyse Intra |
+| 17/05 | docs Proto + Config VoIP  |
 | Exam (13/06) |   |
 
 
