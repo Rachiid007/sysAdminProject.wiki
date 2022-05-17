@@ -18,3 +18,4 @@ python main.py servers.txt
 
 ## [UptimeRobot](https://uptimerobot.com/)
 Ce site permet une surveillance avancée, imaginons que nous voulons exécuter nos tests tous les x temps et avoir un résumé sur elle.
+Il y en a beaucoup d'autres, mais celui-ci est reconnu pour son efficacité et c'est gratuit ce qui convient à nos besoins.
