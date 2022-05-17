@@ -1,6 +1,6 @@
 # Monitoring
 
-Nous avons utilisé le script de [@Rachiid007](https://github.com/Rachiid007) qui est disponible sur [son GitHub](https://github.com/Rachiid007/check_IP_connectivity).
+Nous avons utilisé le script [check_IP_connectivity](https://github.com/Rachiid007/check_IP_connectivity) de [@Rachiid007](https://github.com/Rachiid007).
 
 1. Faites un clone de celui-ci.
 
@@ -13,5 +13,8 @@ b2b.m1-5.ephec-ti.be
 
 3. Lancer le script.
 ```
-python serveurs.txt
+python main.py servers.txt
 ```
+
+## [UptimeRobot](https://uptimerobot.com/)
+Ce site permet une surveillance avancée, imaginons que nous voulons exécuter nos tests tous les x temps et avoir un résumé sur elle.
