@@ -11,6 +11,29 @@ La configuration d'Asterisk s'articule sur les fichiers de configuration suivant
 
 <hr>
 
+le fichier `docker-compose` pour lancer facilement le service, ont peut le faire sans mais ici c'est clairement pour facilité :
+
+```
+version: "2"
+
+services:
+    voip:
+        build: ./VoIP/.
+        ports:
+            - "5060:5060/tcp"
+            - "5060:5060/udp"
+            - "16001:16001/udp"
+            - "16002:16002/udp"
+            - "16003:16003/udp"
+
+        volumes:
+            - ./VoIP/fichiers/users.conf:/etc/asterisk/users.conf
+            - ./VoIP/fichiers/extensions.conf:/etc/asterisk/extensions.conf
+            - ./VoIP/fichiers/sip.conf:/etc/asterisk/sip.conf
+            - ./VoIP/fichiers/voicemail.conf:/etc/asterisk/voicemail.conf
+        container_name: voip
+```
+
 
 Le fichier `sip.conf` :
 
@@ -109,6 +132,11 @@ saycid=no           ; Dicte le numéro de l'appelant avant de jouer le message q
 [Direction_boite]
 100 => 1234, Direction
 200 => 1234, Secretaire
+```
+
+Comment créé et le lancer ?
+```
+docker-compose up -d
 ```
 
 <br>
