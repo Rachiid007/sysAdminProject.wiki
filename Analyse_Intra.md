@@ -8,10 +8,12 @@ D'après le cahier des charges, on peut déduire qu'il faudra mettre en place le
 * Gestion des identités des employés au niveau des services internes
 * Un cloud
 * Si possible, un contrôle de trafic web généré par les employés
+* Si possible, un site web interne
 
 # Solutions possibles :    
 * DNS :   
     Voir [Analyse DNS](https://github.com/Rachiid007/sysAdminProject/wiki/Analyse_DNS)
+Comme dit dans l'analyse DNS, il y a plusieurs choix possible, à savoir Bind, PwerDNS, MicrosoftDNS, Unbound,...
 * Web serveur :    
     Voir [Analyse web](https://github.com/Rachiid007/sysAdminProject/wiki/Analyse_Web)
 * DB :   
@@ -28,11 +30,11 @@ D'après le cahier des charges, on peut déduire qu'il faudra mettre en place le
 
 ### DNS Resolveur
  (-Créer un dockerfile)         
- -Configurer le fichier named.conf pour le DNS Resolveur     
+ -Configurer le fichier named.conf     
  
 ### SOA Interne
  (-Créer un dockerfile)         
- -Créer les fichiers de configuration nécessaires     
+ -Configurer le fichier named.conf     
  -Créer un fichier de zone     
  -Créer un fichier de zone inverse    
 
