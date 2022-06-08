@@ -32,3 +32,4 @@ On se basera donc sur touut cela pour mettre en place un service VoIP sécurisé
 ## Sources
 - https://aircall.io/fr/blog/best-practices-fr/les-bonnes-pratiques-en-matiere-de-risques-lies-a-la-securite-de-la-voip/#:~:text=Plus%20pr%C3%A9cis%C3%A9ment%2C%20le%20risque%20de,%C3%A9l%C3%A9ment%20essentiel%20%C3%A0%20toute%20entreprise.
 - https://www.mybreev.international/post/vishing-recognize-and-protect-yourself-effectively
+- https://wiki.asterisk.org/wiki/display/AST/SIP+Security+Events
