@@ -1,11 +1,11 @@
-### Risque de sécurité :    
+## Risque de sécurité :    
 Avec le service VoIP, lorsqu'on parle de risque de sécurité, on parle de la probabilité de perte ou d’exposition à une cyberattaque ou à une violation des données de votre système téléphonique VoIP. Cela peut être causé par ce qui est listé ci-dessous.       
 * Vishing
 * Déni de service
 * Brute-force password attacks
 * Pénétration du système par dépassement de tampon ou par d’autres méthodes
 
-### Contre-mesures
+## Contre-mesures
 **Vishing**           
 Ce type d'attaque est impossible à empêcher car elle vise les clients et non le système le système VoIP. On ne peut que 
 faire les suggestions suivantes aux clients : 
@@ -29,6 +29,6 @@ Voici les solutions que le site de documentation sur [Asterix](https://wiki.aste
 
 On se basera donc sur touut cela pour mettre en place un service VoIP sécurisé.
 
-### Sources
+## Sources
 - https://aircall.io/fr/blog/best-practices-fr/les-bonnes-pratiques-en-matiere-de-risques-lies-a-la-securite-de-la-voip/#:~:text=Plus%20pr%C3%A9cis%C3%A9ment%2C%20le%20risque%20de,%C3%A9l%C3%A9ment%20essentiel%20%C3%A0%20toute%20entreprise.
 - https://www.mybreev.international/post/vishing-recognize-and-protect-yourself-effectively
