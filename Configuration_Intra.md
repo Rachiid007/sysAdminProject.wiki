@@ -1,11 +1,10 @@
-En cours    
-
-Créer le dossier "interne" au même niveau que les dossiers "DNS","Mail", etc.              
+ Créer le dossier "interne" au même niveau que les dossiers "DNS","Mail", etc.              
 `mkdir interne`           
 Dans ce dossier nouvellement créé, il faut créer les autres dossiers nécessaires :               
 `mkdir user`                   
 `mkdir RESOLVER`          
-`mkdir SOA-in`                
+`mkdir SOA-in`       
+`mkdir cloud`               
 `nano docker-compose.yml`         
 ## Partie SOA-in  
 Dans ce dossier, il faut créer les dossiers ci-dessous avec la commande `nano`.           
@@ -170,3 +169,6 @@ zone "0.16.172.in-addr.arpa" IN {
 ## Partie user
 
 ## Partie cloud
+Créer un dossier pour les données de Nextcloud et un dossier pour les données de la DB liée à Nexcloud :  `mkdir data`, `mkdir datadb`. Et créée le docker-compose pour les créer : `nano docker-compose.yml`.           
+```
+```
