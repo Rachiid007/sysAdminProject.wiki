@@ -3,8 +3,7 @@ En cours
 Créer le dossier "interne" au même niveau que les dossiers "DNS","Mail", etc.              
 `mkdir interne`           
 Dans ce dossier nouvellement créé, il faut créer les autres dossiers nécessaires :               
-`mkdir DB`          
-`mkdir ERP`            
+`mkdir user`                   
 `mkdir RESOLVER`          
 `mkdir SOA-in`                
 `nano docker-compose.yml`         
@@ -167,3 +166,7 @@ zone "0.16.172.in-addr.arpa" IN {
     forward only;
 };
 ``` 
+
+## Partie user
+
+## Partie cloud
