@@ -194,8 +194,8 @@ services:
     volumes:
       - ./datadb:/var/lib/mysql
     environment:
-      - MYSQL_ROOT_PASSWORD=voir discord
-      - MYSQL_PASSWORD=voir discord
+      - MYSQL_ROOT_PASSWORD=xx
+      - MYSQL_PASSWORD=xx
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
 
