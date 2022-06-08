@@ -78,6 +78,10 @@ asterisk –rv
 reload
 ```
 
+Source : 
+- https://ozeki.hu/p_1031-how-to-create-a-sip-account-in-asterisk.html
+- https://wiki.asterisk.org/wiki/display/AST/Running+Asterisk
+
 ### Procédure de suppression d'un utilisateur
 Dans le cas où l'on veut supprimer un utilisateur, comme pour l'ajouter il faut donc supprimer toutes les lignes en lien avec celui-ci. Pour rappel voici les fichiers à modifier : 
 - user.conf
