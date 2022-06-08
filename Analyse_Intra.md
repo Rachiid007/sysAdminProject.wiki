@@ -1,4 +1,3 @@
-En cours
 -----------------------
 # Besoins techniques :    
 D'après le cahier des charges, on peut déduire qu'il faudra mettre en place les éléments suivants.      
